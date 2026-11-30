@@ -6152,7 +6152,7 @@ html, body { background: rgb(10, 26, 51) !important; }
 .p-wh-search{min-width:220px;padding:6px 10px}
 #wh-table td.p-issue{max-width:520px}
 </style>
-<style id="hide-notes">.p-note{display:none!important}</style></head>
+<style id="wk-fix">.p-wk-mh-far circle{display:none}</style><style id="hide-notes">.p-note{display:none!important}</style></head>
 <body><div class="p-snap">نسخة مستقلة من الداشبورد · البيانات بتاريخ 29/11/2026</div><div id="dash-root">
 
 
@@ -8316,7 +8316,7 @@ dash.calc('works_stats', {
     const lmLab = []; const seenLm = new Set();
     lms.forEach(r => { if (seenLm.has(r.name) || r.kind === 'kaaba' || r.kind === 'mosque') return; seenLm.add(r.name);
       const ps = rpts(r.coords).map(c => proj(c)); const c = r.kind === 'haram' ? proj([39.8262, 21.4225]) : [d3.mean(ps, p => p[0]), d3.mean(ps, p => p[1])];
-      lmLab.push(lg.append('text').attr('class', 'p-lm-lab').attr('x', c[0]).attr('y', c[1] - 12).attr('text-anchor', 'middle').text(r.name).node()); });
+      lmLab.push(lg.append('text').attr('class', 'p-lm-lab').attr('x', c[0]).attr('y', c[1]).attr('dy', '-0.95em').attr('text-anchor', 'middle').text(r.name).node()); });
     base.filter(r => r.kind === 'building').forEach(r => og.append('path').attr('class', 'p-osm-b').attr('d', bpath(r) + 'Z'));
     const ord = {street: 1, tertiary: 2, primary: 3, major: 4};
     const rds = base.filter(r => r.kind !== 'building').sort((a, b) => (ord[a.kind] - ord[b.kind]) || ((a.bridge === 'yes') - (b.bridge === 'yes')));
@@ -8327,7 +8327,7 @@ dash.calc('works_stats', {
       let best = null; rs.forEach(r => { const p = rpts(r.coords).map(c => proj(c)); for (let i = 0; i < p.length - 1; i++) { const L = Math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]); if (!best || L > best.L) best = {L, a: p[i], b: p[i + 1]}; } });
       if (!best || best.L < 40) return;
       let ang = Math.atan2(best.b[1] - best.a[1], best.b[0] - best.a[0]) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
-      olab.append('text').attr('transform', `translate(${(best.a[0] + best.b[0]) / 2},${(best.a[1] + best.b[1]) / 2}) rotate(${ang})`).attr('dy', -4).attr('text-anchor', 'middle').text(name);
+      olab.append('text').attr('transform', `translate(${(best.a[0] + best.b[0]) / 2},${(best.a[1] + best.b[1]) / 2}) rotate(${ang})`).attr('dy', '-0.35em').attr('text-anchor', 'middle').text(name);
     });
     // alignment pieces between manholes: halo, then status / method colour; thrust boring dashed
     const sg = g.append('g').attr('class', 'p-wk');
@@ -8345,16 +8345,16 @@ dash.calc('works_stats', {
       .on('pointerenter pointermove focus', show).on('pointerleave blur', () => tip.hide())
       .on('click', (ev, s) => { window.__wkSel = s.id; dash.draw('worksBody'); });
     // manholes
-    const mg = g.append('g').attr('class', 'p-wk-mh');
+    const mg = g.append('g').attr('class', 'p-wk-mh p-wk-mh-far');
     mg.selectAll('circle').data(mhs).join('circle').attr('cx', m => proj(rpts(m.coords)[0])[0]).attr('cy', m => proj(rpts(m.coords)[0])[1]).attr('r', 2.6)
       .attr('class', m => m.known === 'yes' ? 'p-wk-mh-k' : 'p-wk-mh-e')
       .on('pointerenter pointermove', (ev, m) => { const [mx, my] = d3.pointer(ev, box); tip.show(mx, my, m.mh, [{label: 'المحطة', color: 'transparent', value: ch(+m.chainage)},
         {label: 'الموقع', color: 'transparent', value: m.known === 'yes' ? 'من طلبات الاستلام' : 'تقديري (استيفاء)'}]); })
       .on('pointerleave', () => tip.hide());
     const mlab = mg.append('g').attr('class', 'p-wk-mh-lab').selectAll('text').data(mhs).join('text')
-      .attr('x', m => proj(rpts(m.coords)[0])[0]).attr('y', m => proj(rpts(m.coords)[0])[1] - 6).attr('text-anchor', 'middle').text(m => m.mh.replace('MH', ''));
+      .attr('x', m => proj(rpts(m.coords)[0])[0]).attr('y', m => proj(rpts(m.coords)[0])[1]).attr('dy', '-0.65em').attr('text-anchor', 'middle').text(m => m.mh.replace('MH', ''));
     const ends = [{t: 'محطة معالجة عرنة', p: rpts(segs[0].coords)[0]}, {t: 'منى', p: rpts(segs[segs.length - 1].coords).slice(-1)[0]}];
-    ends.forEach(e => g.append('text').attr('class', 'p-wk-end').attr('x', proj(e.p)[0]).attr('y', proj(e.p)[1] + 18).attr('text-anchor', 'middle').text(e.t));
+    ends.forEach(e => g.append('text').attr('class', 'p-wk-end').attr('x', proj(e.p)[0]).attr('y', proj(e.p)[1]).attr('dy', '1.5em').attr('text-anchor', 'middle').text(e.t));
     const unclash = () => { const kept = [];
       [...g.selectAll('.p-wk-end').nodes(), ...lmLab, ...mlab.nodes(), ...olab.selectAll('text').nodes()].forEach(nd => {
         nd.removeAttribute('display'); const b = nd.getBoundingClientRect(); if (!b.width) return;
@@ -8370,7 +8370,7 @@ dash.calc('works_stats', {
     sb(1);
     const zoom = d3.zoom().scaleExtent([1, 120]).on('zoom', ev => {
       g.attr('transform', ev.transform); const k = ev.transform.k; g.style('--k', k);
-      og.classed('p-osm-far', k < 3); mg.classed('p-wk-mh-near', k >= 4); sb(k);
+      og.classed('p-osm-far', k < 3); mg.classed('p-wk-mh-near', k >= 4).classed('p-wk-mh-far', k < 2.5); sb(k);
     });
     zoom.on('end', unclash);
     svg.call(zoom).on('dblclick.zoom', null);
