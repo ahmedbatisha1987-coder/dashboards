@@ -9095,11 +9095,12 @@ dash.calc('works_stats', {
       sbg.append('text').attr('x', -px / 2).attr('y', -7).attr('text-anchor', 'middle').text(nice >= 1000 ? nice / 1000 + ' كم' : nice + ' م'); };
     sb(1);
     const zoom = d3.zoom().scaleExtent([1, 120]).on('zoom', ev => {
-      g.attr('transform', ev.transform); const k = ev.transform.k; g.style('--k', k);
+      window.__wkZT = ev.transform; g.attr('transform', ev.transform); const k = ev.transform.k; g.style('--k', k);
       og.classed('p-osm-far', k < 3); mg.classed('p-wk-mh-near', k >= 3).classed('p-wk-mh-far', k < 2.5); sb(k);
     });
     zoom.on('end', unclash);
     svg.call(zoom).on('dblclick.zoom', null);
+    if (window.__wkZT) svg.call(zoom.transform, window.__wkZT);   // keep the reader's zoom when the map is redrawn (segment click, filters)
     if (base.length) svg.append('text').attr('class', 'p-map-attr').attr('x', 8).attr('y', H - 6).text('© OpenStreetMap contributors');
     const na = svg.append('g').attr('class', 'p-map-n').attr('transform', 'translate(24,30)');
     na.append('path').attr('d', 'M0,-14 L7,6 L0,1 L-7,6 Z'); na.append('text').attr('y', 20).attr('text-anchor', 'middle').text('N');
