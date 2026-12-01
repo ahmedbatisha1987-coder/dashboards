@@ -9548,8 +9548,9 @@ dash.calc('invoice_stats', {
   P.reg('nextBody', tb => {
     tb.replaceChildren(); const c = ctx(); if (!c) return;
     let pb = cumAt(c.plan, 'bl_pct_cum', c.end) || 0, pr = cumAt(c.plan, 'r1_pct_cum', c.end) || 0;
-    for (let k = 0; k <= 12; k++) {
-      const m = addMonths(c.cm, k); if (m > c.last) break; const d = lastDay(m); if (k === 0 && d === c.end) continue;
+    const yEnd = (+c.cm.slice(0, 4) + 1) + '-12';   // monthly rows run to December of next year
+    for (let k = 0; ; k++) {
+      const m = addMonths(c.cm, k); if (m > c.last || m > yEnd) break; const d = lastDay(m); if (k === 0 && d === c.end) continue;
       const b = cumAt(c.plan, 'bl_pct_cum', d) || 0, r = cumAt(c.plan, 'r1_pct_cum', d) || 0;
       row(tb, m, k === 0 ? 'باقي ' + ml(m) : ml(m), [b - pb, b, r - pr, r]); pb = b; pr = r;
     }
@@ -9557,9 +9558,9 @@ dash.calc('invoice_stats', {
   // remaining life after that year, three months per row
   P.reg('quarterBody', tb => {
     tb.replaceChildren(); const c = ctx(); if (!c) return;
-    const startPrev = lastDay(addMonths(c.cm, 12));
+    const y0 = +c.cm.slice(0, 4) + 2, startPrev = (y0 - 1) + '-12-31';   // calendar quarters (Jan–Mar, Apr–Jun, ...) from January after the monthly table
     let pb = cumAt(c.plan, 'bl_pct_cum', startPrev) || 0, pr = cumAt(c.plan, 'r1_pct_cum', startPrev) || 0, any = false;
-    for (let m = addMonths(c.cm, 13); m <= c.last; m = addMonths(m, 3)) {
+    for (let m = y0 + '-01'; m <= c.last; m = addMonths(m, 3)) {
       const m2 = addMonths(m, 2) > c.last ? c.last : addMonths(m, 2), d = lastDay(m2);
       const b = cumAt(c.plan, 'bl_pct_cum', d) || 0, r = cumAt(c.plan, 'r1_pct_cum', d) || 0;
       row(tb, m, m === m2 ? ml(m) : ml(m) + ' – ' + ml(m2), [b - pb, b, r - pr, r]); pb = b; pr = r; any = true;
