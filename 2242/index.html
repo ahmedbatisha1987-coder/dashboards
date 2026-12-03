@@ -6152,7 +6152,7 @@ html, body { background: rgb(10, 26, 51) !important; }
 .p-wh-search{min-width:220px;padding:6px 10px}
 #wh-table td.p-issue{max-width:520px}
 </style>
-<style id="wk-fix">.p-wk-mh-far circle{display:none}#works-strip{min-height:0}</style><style id="hide-notes">.p-note{display:none!important}</style></head>
+<style id="wk-fix">.p-wk-mh-far circle{display:none}#works-strip{min-height:0}</style><style id="pie-css">.p-cmp-row{display:flex;align-items:center;gap:12px;margin-top:6px}.p-cmp-row .p-cmp-kv{grid-template-columns:1fr;flex:1;margin-top:0}.p-cmp-pie{flex:0 0 108px;width:108px;height:108px}.p-cmp-pie svg{display:block;overflow:visible}.p-pie-bg{fill:rgba(160,190,230,.16)}.p-pie-act{fill:#3b8df0}.p-pie-plan{fill:rgba(159,205,250,.6)}.p-pie-v{fill:#fff;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.p-cmp-cards{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}</style><style id="hide-notes">.p-note{display:none!important}</style></head>
 <body><div class="p-snap">نسخة مستقلة من الداشبورد · البيانات بتاريخ 30/11/2026</div><div id="dash-root">
 
 
@@ -8136,14 +8136,20 @@ dash.calc('invoice_stats', {
         const dv = ac != null && pl != null ? ac - pl : null;
         pair('الفرق', dv == null ? '—' : (dv > 0 ? '+' : '') + f(dv), dv == null ? null : (dv >= 0 ? 'p-good' : 'p-bad'));
         pair('الفعلي ÷ المخطط', ac != null && pl > 0 ? pc(ac / pl * 100) : '—');
-        b.appendChild(kv);
         if (tot > 0) {
-          const bar = el('div', 'p-cmp-track');
-          const ip = el('i', 'p-cmp-plan'); ip.style.width = Math.min(100, (pl || 0) / tot * 100) + '%'; bar.appendChild(ip);
-          if (ac != null) { const ia = el('i', 'p-cmp-act'); ia.style.width = Math.min(100, ac / tot * 100) + '%'; bar.appendChild(ia); }
-          b.appendChild(bar);
+          // pie per item: outer ring = actual share of the contract quantity, inner ring = planned share
+          const S = 108, R = S / 2, T = 2 * Math.PI, fa = Math.max(0, Math.min(1, (ac || 0) / tot)), fp = Math.max(0, Math.min(1, (pl || 0) / tot));
+          const pw = el('div', 'p-cmp-pie');
+          const svg = d3.select(pw).append('svg').attr('viewBox', `0 0 ${S} ${S}`).attr('width', S).attr('height', S).attr('role', 'img')
+            .attr('aria-label', `${label}: ${ac != null ? pc(fa * 100) : '—'} / ${pc(fp * 100)}`);
+          const g = svg.append('g').attr('transform', `translate(${R},${R})`);
+          const ring = (r0, r1, f, cls) => { g.append('path').attr('class', 'p-pie-bg').attr('d', d3.arc()({innerRadius: r0, outerRadius: r1, startAngle: 0, endAngle: T}));
+            if (f > 0) g.append('path').attr('class', cls).attr('d', d3.arc().cornerRadius(f < 0.995 ? 3 : 0)({innerRadius: r0, outerRadius: r1, startAngle: 0, endAngle: Math.max(f * T, 0.04)})); };
+          ring(R - 15, R - 2, ac != null ? fa : 0, 'p-pie-act'); ring(R - 23, R - 18, fp, 'p-pie-plan');
+          g.append('text').attr('class', 'p-pie-v').attr('text-anchor', 'middle').attr('dy', '0.35em').text(ac != null ? pc(fa * 100) : '—');
+          const row = el('div', 'p-cmp-row'); row.append(pw, kv); b.appendChild(row);
           b.appendChild(el('span', 'p-cmp-pct', (ac != null ? 'فعلي ' + pc(ac / tot * 100) + ' · ' : '') + 'مخطط ' + pc((pl || 0) / tot * 100) + ' من كمية العقد'));
-        }
+        } else b.appendChild(kv);
         c.appendChild(b); box.appendChild(c);
       });
     });
