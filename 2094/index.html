@@ -6251,7 +6251,7 @@ summary.p-h::-webkit-details-marker { display: none; }
 .p-root .p-tiles>.p-tile::before{background:color-mix(in srgb,var(--acc) 18%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important}
 .p-root .p-comps>div.p-comp .p-comp-ic{background:color-mix(in srgb,var(--acc) 18%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important}
 .p-root .p-tiles>.p-tile .p-v:not(.p-good):not(.p-bad):not(.p-warn),.p-root .p-comps>div.p-comp .p-comp-qv{color:var(--acc)!important}
-.p-root .p-comps>div.p-comp-total{--acc:rgba(160,190,230,.5)}</style><style id="hide-notes">.p-note{display:none!important}</style></head>
+.p-root .p-comps>div.p-comp-total{--acc:rgba(160,190,230,.5)}</style><style id="dd-css">#weekpick.p-dd{display:inline-flex!important;align-items:center;gap:8px;padding:4px 5px 4px 12px;border-radius:999px;background:rgba(59,141,240,.14);border:1px solid rgba(120,170,235,.45);color:#cfe0f7;font-size:13px}#weekpick.p-dd svg{width:17px;height:17px;stroke:#9fcdfa;fill:none;stroke-width:1.8;stroke-linecap:round}#weekpick.p-dd .p-dd-l{font-weight:600;color:#9fcdfa;white-space:nowrap}#weekpick.p-dd select{border-radius:999px!important;background:rgba(255,255,255,.1)!important;border-color:rgba(120,170,235,.35)!important;color:#fff!important;font-weight:700;font-size:15px;padding:3px 12px;direction:ltr;font-variant-numeric:tabular-nums;cursor:pointer}</style><style id="hide-notes">.p-note{display:none!important}</style></head>
 <body><div class="p-snap">نسخة مستقلة من الداشبورد · البيانات بتاريخ 05/12/2026</div><div id="dash-root">
 
 
@@ -6338,8 +6338,8 @@ summary.p-h::-webkit-details-marker { display: none; }
       <button class="p-tab" role="tab" aria-selected="false" data-tab="whitehelmet">White Helmet</button><button class="p-tab" role="tab" aria-selected="false" data-tab="team">فريق المشروع</button>
 <button class="p-tab" role="tab" aria-selected="false" data-tab="data" hidden>البيانات الأسبوعية</button>
     </nav>
-    <label class="p-label" id="weekpick" hidden>الأسبوع:
-      <select class="dash-select" data-draw="weekSel" data-source="weekly" aria-label="اختيار الأسبوع"></select>
+    <label class="p-label p-dd" id="weekpick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="p-dd-l">تاريخ البيانات</span>
+      <select class="dash-select" data-draw="weekSel" data-source="weekly" aria-label="اختيار تاريخ البيانات"></select>
     </label>
   </div>
 
@@ -7503,7 +7503,7 @@ dash.calc('derived', {
     if (!rows) { sel.replaceChildren(); return; }
     const rep = P.reported(rows).slice().reverse();
     const cur = P.selWeek(rows);
-    sel.replaceChildren(...rep.map(r => new Option(`الأسبوع ${r.week} · ${P.utcS(P.date(r.week_start))} – ${P.utc(P.date(r.week_end))}`, String(r.week))));
+    sel.replaceChildren(...rep.map(r => new Option(P.utc(P.date(r.week_end)), String(r.week))));
     if (cur) sel.value = String(cur.week);
     sel.onchange = () => { window.__pWeek = +sel.value; P.redraw(); };
   });
@@ -8110,7 +8110,7 @@ dash.calc('project_info', {
   const root = document.querySelector('.p-root'); if (!root) return;
   const sync = () => {
     const info = root.querySelector('[data-tabpanel="info"]');
-    root.querySelectorAll('#weekpick').forEach(w => { w.hidden = !!info && !info.hidden; });
+    root.querySelectorAll('#weekpick').forEach(w => { w.hidden = false; });
   };
   root.querySelectorAll('.p-tab').forEach(t => t.addEventListener('click', sync));
   sync();
