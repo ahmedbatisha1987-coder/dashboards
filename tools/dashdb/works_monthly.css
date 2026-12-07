@@ -1,0 +1,7 @@
+.p-wm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.p-wm-chip{font:inherit;font-size:12.5px;line-height:1.5;padding:4px 12px;border-radius:999px;border:1px solid var(--p-b2,#3a4048);background:transparent;color:var(--color-fg-muted);cursor:pointer}
+.p-wm-chip:hover{color:var(--color-fg)}
+.p-wm-chip.is-on{background:color-mix(in srgb,var(--p-acc-b,#5aa9ff) 20%,transparent);border-color:var(--p-acc-b,#5aa9ff);color:var(--color-fg);font-weight:600}
+.p-wm-tog{align-self:flex-start;margin-top:4px;font-size:12.5px}
+.p-wm-card .p-legend i.p-sq{width:10px!important;height:10px!important;border-radius:2px!important}
+#wm-tb-card,#wm-oc-card{--ic:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 3v18h18'/><path d='M7 16v-4M11 16V8M15 16v-6M19 16V5'/></svg>")}
