@@ -7173,8 +7173,8 @@ summary.p-h::-webkit-details-marker { display: none; }
       <div class="p-chart" data-draw="worksStrip" data-source="works_segments" id="works-strip"></div>
     </div>
     <div class="p-card" id="works-table-card">
-      <h2 class="p-h">أجزاء الخط وحالتها</h2>
-      <div class="p-tw">
+      <div class="p-cardhead"><h2 class="p-h">أجزاء الخط وحالتها</h2></div>
+      <div class="p-tw" hidden>
         <table class="p-table" data-source="works_segments" data-row-key="id" id="works-table">
           <thead><tr><th data-field="mh_from">من – إلى</th><th data-field="kind_name">طريقة التنفيذ</th><th data-field="ch_from">المحطة</th><th data-field="length_m">الطول (م)</th><th data-field="status_name">الحالة</th><th data-field="stage">آخر مرحلة</th></tr></thead>
           <tbody data-draw="worksBody" data-source="works_segments"></tbody>
@@ -7228,7 +7228,6 @@ summary.p-h::-webkit-details-marker { display: none; }
       <div class="p-cardhead">
         <h2 class="p-h">سجل التوريدات</h2>
         <select class="dash-select" data-draw="supplyMatSel" data-source="supply_by_mat" aria-label="المادة" hidden></select>
-        <button type="button" class="p-btn p-tog" aria-expanded="false" aria-controls="sp-table">إظهار التفاصيل ▼</button>
       </div>
       <div class="p-tw" hidden>
         <table class="p-table" data-source="supplies" data-row-key="id" id="sp-table">
@@ -9866,7 +9865,7 @@ dash.calc('invoice_stats', {
 // ---------- approvals page: show / hide the detailed submittal registers (start folded) ----------
 (function(){
   const root = document.querySelector('.p-root'); if (!root) return;
-  ['pl-table', 'mar-table', 'shd-table', 'sub-table', 'sp-table'].forEach(id => {
+  ['pl-table', 'mar-table', 'shd-table', 'sub-table', 'sp-table', 'works-table'].forEach(id => {
     const t = root.querySelector('#' + id); if (!t) return;
     const tw = t.closest('.p-tw'); if (!tw) return;
     const head = tw.previousElementSibling; if (!head || !head.classList.contains('p-cardhead')) return;
