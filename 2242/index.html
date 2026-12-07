@@ -6368,8 +6368,8 @@ html, body { background: rgb(10, 26, 51) !important; }
       <p class="p-note">مرّر على أي جزء لعرض المنهولين والمحطة والطول وآخر طلب استلام، واضغط عليه لتمييزه في الجدول. زر «مواقع العمل» يكبّر على الأجزاء المنتهية والجارية، وأرقام المناهل تظهر عند التكبير. مواقع المناهل من المحطات المذكورة في طلبات الاستلام (من MH17 إلى MH52 وMH87 وMH125)، والباقي بالاستيفاء بين المناهل المعروفة فهو تقريبي. المحطة 0+000 عند محطة معالجة عرنة، وطول خط KMZ مُعاير على طول العقد 30,425 م. أجزاء الدفع النفقي تظهر بلونها لأن السجل لا يحدد موقع أعمال الدفع (التقرير الأسبوعي: 81 م دفع نفقي حتى 12/11/2026).</p>
     </div>
     <div class="p-card" id="works-table-card">
-      <h2 class="p-h">الأجزاء المنتهية والجاري العمل بها</h2>
-      <div class="p-tw">
+      <div class="p-cardhead"><h2 class="p-h">الأجزاء المنتهية والجاري العمل بها</h2><button type="button" class="p-btn p-tog" aria-expanded="false" aria-controls="works-table">إظهار التفاصيل ▼</button></div>
+      <div class="p-tw" hidden>
         <table class="p-table" data-source="works_segments" data-row-key="id" id="works-table">
           <thead><tr><th data-field="mh_from">من – إلى</th><th data-field="kind_name">طريقة التنفيذ</th><th data-field="ch_from">المحطة</th><th data-field="length_m">الطول (م)</th><th data-field="status_name">الحالة</th><th data-field="stage">آخر مرحلة معتمدة</th><th data-field="wir_count">طلبات الاستلام</th><th data-field="last_wir">آخر طلب</th></tr></thead>
           <tbody data-draw="worksBody" data-source="works_segments"></tbody>
@@ -8951,7 +8951,7 @@ dash.calc('supply_monthly', {
 <script>// ---------- approvals page: show / hide the detailed submittal registers (start folded) ----------
 (function(){
   const root = document.querySelector('.p-root'); if (!root) return;
-  ['doc-table', 'pl-table', 'mar-table', 'shd-table', 'sub-table', 'sp-table'].forEach(id => {
+  ['doc-table', 'pl-table', 'mar-table', 'shd-table', 'sub-table', 'sp-table', 'works-table'].forEach(id => {
     const t = root.querySelector('#' + id); if (!t) return;
     const tw = t.closest('.p-tw'); if (!tw) return;
     const head = tw.previousElementSibling; if (!head || !head.classList.contains('p-cardhead')) return;
