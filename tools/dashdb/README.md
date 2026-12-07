@@ -35,3 +35,6 @@ the GitHub Pages copy, the Claude public page, and the original Claude dashboard
 
 `build_excel.py <proj> <page.html> <out.xlsx> <YYYY-MM-DD>` rebuilds a fresh workbook from the page data
 (run the xlsx skill `recalc.py` on it afterwards so formula cells have values).
+
+## Home page (index.html at the root of both repos)
+«لوحة متابعة أداء المشاريع»: hero photo assets/home-bg.jpg, logos assets/{nwc,fichtner,mgc}.webp. The line «البيانات بتاريخ dd/mm/yyyy» is static: change it in dashboards/index.html and makkah-projects/projects/index.html whenever the data date changes.
