@@ -1,0 +1,143 @@
+/* Theme 1 – light professional (07/12/2026): light page, white cards, navy text,
+   blue accent, with green / amber / red in values, charts and icons. Loaded last. */
+:root:root{background:#eef2f7!important;color-scheme:light}
+html body{background:#eef2f7!important}
+html body .p-root{color-scheme:light;
+  --color-bg:#f4f7fb;--color-panel:#ffffff;--color-fg:#0f2a4a;--color-fg-muted:#5b6b80;--color-link:#0f6fd1;
+  --color-border-line:#dbe3ee;--color-ok:#178a50;--color-warn:#b7860b;--color-bad:#d23f3f;
+  --cds-text-secondary:#5b6b80;--cds-chart-axis:rgba(15,42,74,.28);--cds-chart-grid:rgba(15,42,74,.08);
+  --cds-chart-muted:#9aa8b8;--cds-chart-reference:#5b6b80;--cds-surface-popover:#ffffff;--cds-border:#cfd9e6;
+  --cds-shadow-popover:0 8px 22px rgba(15,42,74,.16);--p-acc-b:#0f6fd1;--p-acc-l:#0f6fd1;--p-b2:#cfd9e6;
+  --cds-chart-categorical-1:#2f6fd6;--cds-chart-categorical-2:#e6a700;--cds-chart-categorical-3:#18a05e;
+  --cds-chart-categorical-4:#e04848;--cds-chart-categorical-5:#d6457f;--cds-chart-categorical-6:#0f7a3c;
+  --cds-chart-categorical-7:#6a4ce2;--cds-chart-categorical-8:#c62828;
+  --L-blue:#0f6fd1;--L-green:#18a05e;--L-amber:#f2b705;--L-red:#e05252;
+  --L-green-t:#148a50;--L-amber-t:#a87a00;--L-red-t:#c93b3b;color:var(--color-fg)}
+
+/* page background: Makkah photo only behind the header, fading into the light page */
+html body .p-root .p-bg{position:absolute!important;inset:0 0 auto 0!important;height:330px!important;background-color:#eef2f7!important;
+  background-position:center 35%!important;filter:saturate(.9)!important}
+html body .p-root .p-bg::after{background:linear-gradient(180deg,rgba(238,242,247,.55) 0%,rgba(238,242,247,.78) 55%,#eef2f7 100%)!important}
+
+/* header */
+html body .p-root .p-head .p-title{color:#0f2a4a!important;text-shadow:0 1px 0 rgba(255,255,255,.7)!important}
+html body .p-root .p-head .p-code{color:var(--L-amber-t)!important;font-weight:700}
+html body .p-root .p-head .p-en{color:#3e5068!important}
+html body .p-root .p-dates b{color:#0f2a4a!important}
+html body .p-lang{background:#ffffff!important;color:#0f2a4a!important;-webkit-text-fill-color:#0f2a4a;border-color:#cfd9e6!important;box-shadow:0 2px 8px rgba(15,42,74,.12)!important}
+
+/* tab bar */
+html body .p-root .p-bar{background:rgba(255,255,255,.96)!important;border:1px solid #dbe3ee!important;box-shadow:0 2px 10px rgba(15,42,74,.07)!important}
+html body .p-root .p-tabs .p-tab{color:#5b6b80!important}
+html body .p-root .p-tabs .p-tab:hover{color:#0f2a4a!important}
+html body .p-root .p-tabs .p-tab.is-on{color:#0f6fd1!important;border-bottom-color:#0f6fd1!important}
+html body .p-root select,html body .p-root .dash-select,html body .p-root input[type="text"],html body .p-root input[type="search"]{background:#ffffff!important;color:#0f2a4a!important;border:1px solid #cfd9e6!important}
+html body .p-root select option{background:#ffffff!important;color:#0f2a4a!important}
+html body .p-root #weekpick.p-dd{background:#fff7dc!important;border-color:#f2cf5b!important;color:#7a5a00!important}
+html body .p-root #weekpick.p-dd svg{stroke:#b7860b!important}
+html body .p-root #weekpick.p-dd .p-dd-l{color:#8a6500!important}
+html body .p-root #weekpick.p-dd select{background:#ffffff!important;border-color:#f2cf5b!important;color:#0f2a4a!important}
+
+/* cards and tiles */
+html body .p-root .p-card,html body .p-root .p-info .p-tile,html body .p-root #info-tiles .p-party,html body .p-root .p-take,html body .p-root .p-goal-card{
+  background:#ffffff!important;color:#0f2a4a;border-color:#dbe3ee!important;box-shadow:0 1px 2px rgba(15,42,74,.05),0 4px 14px rgba(15,42,74,.06)!important}
+html body .p-root .p-hl,html body .p-root .p-goal-card .p-hl{background:#f6f9fc!important;border-color:#dbe3ee!important}
+html body .p-root .p-sec>.p-note,html body .p-root #notes{background:#ffffff!important;border-color:#dbe3ee!important;color:#5b6b80!important}
+html body .p-root .p-tile .p-label,html body .p-root .p-label{color:#5b6b80!important}
+html body .p-root .p-tile .p-v:not(.p-good):not(.p-bad):not(.p-warn):not(.p-flat){color:#0f2a4a!important}
+html body .p-root .p-sub,html body .p-root .p-legend,html body .p-root .p-note{color:#5b6b80}
+html body .p-root .p-take b,html body .p-root .p-goal-card .p-hl .p-v{color:#0f2a4a!important}
+html body .p-root .p-good{color:var(--color-ok)!important}
+html body .p-root .p-bad{color:var(--color-bad)!important}
+html body .p-root .p-warn{color:var(--color-warn)!important}
+
+/* colour cycle: top strip, icon and value of each tile / component in green, amber, red, blue */
+html body .p-root .p-tiles>.p-tile:nth-child(4n+1),html body .p-root .p-comps>div.p-comp:nth-of-type(4n+1),html body .p-root #info-tiles>.p-party:nth-child(4n+1){--acc:var(--L-blue);--acc-t:var(--L-blue)}
+html body .p-root .p-tiles>.p-tile:nth-child(4n+2),html body .p-root .p-comps>div.p-comp:nth-of-type(4n+2),html body .p-root #info-tiles>.p-party:nth-child(4n+2){--acc:var(--L-green);--acc-t:var(--L-green-t)}
+html body .p-root .p-tiles>.p-tile:nth-child(4n+3),html body .p-root .p-comps>div.p-comp:nth-of-type(4n+3),html body .p-root #info-tiles>.p-party:nth-child(4n+3){--acc:var(--L-amber);--acc-t:var(--L-amber-t)}
+html body .p-root .p-tiles>.p-tile:nth-child(4n+4),html body .p-root .p-comps>div.p-comp:nth-of-type(4n+4),html body .p-root #info-tiles>.p-party:nth-child(4n+4){--acc:var(--L-red);--acc-t:#0f2a4a}
+html body .p-root .p-tiles>.p-tile,html body .p-root .p-comps>div.p-comp,html body .p-root #info-tiles>.p-party{border-top:3px solid var(--acc,#0f6fd1)!important;border-inline-start:1px solid #dbe3ee!important}
+html body .p-root .p-tiles>.p-tile::before,html body .p-root .p-tile::before{background:color-mix(in srgb,var(--acc,#0f6fd1) 13%,#ffffff)!important;border-color:color-mix(in srgb,var(--acc,#0f6fd1) 40%,#ffffff)!important}
+html body .p-root .p-tile::after{background:var(--acc,#0f6fd1)!important}
+html body .p-root .p-tiles>.p-tile .p-v:not(.p-good):not(.p-bad):not(.p-warn):not(.p-flat),html body .p-root .p-comps>div.p-comp .p-comp-qv{color:var(--acc-t,#0f2a4a)!important}
+html body .p-root .p-comps>div.p-comp .p-comp-ic{background:color-mix(in srgb,var(--acc,#0f6fd1) 13%,#ffffff)!important;border-color:color-mix(in srgb,var(--acc,#0f6fd1) 40%,#ffffff)!important}
+html body .p-root .p-comps>div.p-comp .p-comp-ic svg{stroke:var(--acc,#0f6fd1)!important}
+html body .p-root .p-comps>div.p-comp-total{--acc:#9aa8b8;background:#f6f9fc!important;border-color:#cfd9e6!important}
+/* the main progress tiles keep their meaning: actual green, planned amber, baseline blue */
+html body .p-root #ov-tiles>#t-actual{--acc:var(--L-green);--acc-t:var(--L-green-t)}
+html body .p-root #ov-tiles>#t-planned{--acc:var(--L-amber);--acc-t:var(--L-amber-t)}
+html body .p-root #ov-tiles>#t-plbl{--acc:var(--L-blue);--acc-t:var(--L-blue)}
+html body .p-root #ov-tiles>#t-var{--acc:var(--L-red);--acc-t:#0f2a4a}
+
+/* section headings: icon tile in the colour cycle */
+html body .p-root .p-h,html body .p-root .p-sec-h,html body .p-root .p-sec-h2,html body .p-root .p-h3{color:#0f2a4a!important}
+html body .p-root .p-sec>*:nth-child(4n+1),html body .p-root .p-two>*:nth-child(2n+1){--hc:var(--L-blue)}
+html body .p-root .p-sec>*:nth-child(4n+2),html body .p-root .p-two>*:nth-child(2n+2){--hc:var(--L-green)}
+html body .p-root .p-sec>*:nth-child(4n+3){--hc:var(--L-amber)}
+html body .p-root .p-sec>*:nth-child(4n+4){--hc:var(--L-red)}
+html body .p-root .p-h::before,html body .p-root .p-sec-h::before,html body .p-root .p-sec-h2::before{background:color-mix(in srgb,var(--hc,#0f6fd1) 13%,#ffffff)!important;border-color:color-mix(in srgb,var(--hc,#0f6fd1) 40%,#ffffff)!important}
+html body .p-root .p-h::after,html body .p-root .p-sec-h::after,html body .p-root .p-sec-h2::after{background:var(--hc,#0f6fd1)!important}
+html body .p-root .p-sec>.p-h{background:#ffffff!important;border-color:#dbe3ee!important;box-shadow:0 2px 8px rgba(15,42,74,.07)!important}
+html body .p-root .p-sec>.p-h::before{background:#0f6fd1!important;border-color:#0f6fd1!important}
+html body .p-root .p-sec>.p-h::after{background:#ffffff!important}
+
+/* tables */
+html body .p-root .p-table th{color:#3e5068!important;background:#f4f7fb!important;border-bottom-color:#dbe3ee!important}
+html body .p-root .p-table td{border-bottom-color:#e8edf4!important;color:#0f2a4a}
+html body .p-root .p-table tbody tr:hover td{background:#f1f6fd!important}
+html body .p-root .p-table tr.is-sel td{background:#e7f0fb!important}
+html body .p-root .p-table tr.p-sel td{background:#fff4d1!important}
+html body .p-root #inv-table tfoot th{color:#0f2a4a!important;border-top-color:#cfd9e6!important}
+html body .p-root .p-daily2 th.p-gh{color:#0f2a4a!important;background:#e9f1fb!important;border-inline-start-color:#cfd9e6!important}
+html body .p-root .p-daily2 td.p-gs{border-inline-start-color:#cfd9e6!important}
+html body .p-root .p-daily2 td.p-act{color:var(--L-green-t)!important}
+html body .p-root .p-cmp-g td{color:#0f2a4a!important;background:#e9f1fb!important}
+html body .p-root .p-wbs-l0 td{background:#e7f0fb!important}
+html body .p-root .p-wbs-l1 td{background:#f3f7fd!important}
+html body .p-root .p-wbs-tg{color:#0f6fd1!important}
+html body .p-root .p-pill{background:#ffffff!important;border-color:#cfd9e6;color:#0f2a4a}
+html body .p-root a,html body .p-root .p-wh-link,html body .p-root .p-wh-open,html body .p-root .p-team-link{color:#0f6fd1!important}
+
+/* bars, buttons, pies */
+html body .p-root .p-track,html body .p-root .p-st-bar,html body .p-root .p-cmp-track,html body .p-root .p-comp-bar{background:#e8edf4!important}
+html body .p-root .p-comp-bar i{background:linear-gradient(90deg,#18a05e,#7fd3a5)!important}
+html body .p-root .p-comp-t{color:#0f2a4a!important}
+html body .p-root .p-comp-vv{color:#0f2a4a!important}
+html body .p-root .p-comp-val{border-top-color:#dbe3ee!important}
+html body .p-root .p-comp-pct{color:#7a5a00!important;background:#fff4d1!important;border-color:#f2cf5b!important}
+html body .p-root .p-comp-d,html body .p-root .p-comp-ref{color:#5b6b80!important}
+html body .p-root .p-cmp-act{background:linear-gradient(90deg,#148a50,#18a05e)!important}
+html body .p-root .p-cmp-plan,html body .p-root .p-cmp-lg-plan{background:rgba(242,183,5,.55)!important}
+html body .p-root .p-cmp-lg-act{background:#18a05e!important}
+html body .p-root .p-cmp-kv b{color:#0f2a4a!important}
+html body .p-root .p-cmp-kv b.p-good{color:var(--color-ok)!important}
+html body .p-root .p-cmp-kv b.p-bad{color:var(--color-bad)!important}
+html body .p-root .p-pie-bg{fill:#e8edf4!important}
+html body .p-root .p-pie-act{fill:#18a05e!important}
+html body .p-root .p-pie-plan{fill:rgba(242,183,5,.6)!important}
+html body .p-root .p-pie-v{fill:#0f2a4a!important}
+html body .p-root .p-btn,html body .p-root .p-map-btn{background:#ffffff!important;color:#0f2a4a!important;border-color:#cfd9e6!important}
+html body .p-root .p-btn:hover{background:#f1f6fd!important}
+html body .p-root .p-tog,html body .p-root .p-blsw{background:#ffffff!important;color:#0f2a4a!important;border-color:#cfd9e6!important}
+html body .p-root.p-show-bl .p-blsw{background:#e7f0fb!important;border-color:#0f6fd1!important;color:#0f6fd1!important}
+html body .p-root .p-blsw input{accent-color:#0f6fd1}
+html body .p-root .p-export{background:#ffffff!important;color:#0f2a4a!important;border-color:#cfd9e6!important}
+html body .p-root .p-export-msg{color:#5b6b80!important}
+
+/* parties, goal */
+html body .p-root .p-party .p-pname{color:#0f2a4a!important}
+html body .p-root .p-party .p-label,html body .p-root #info-tiles .p-party .p-label{color:#5b6b80!important}
+html body .p-root .p-logo{border-color:#ffffff!important;box-shadow:0 0 0 1px #e3e9f1}
+html body .p-root .p-goal{color:#0f2a4a!important}
+
+/* chart text and marks */
+html body .p-root svg .tick text,html body .p-root .p-chart svg text:not([fill]),html body .p-root .p-chart .p-axis text{fill:#5b6b80!important}
+html body .p-root #crit-gantt .p-gl,html body .p-root #perm-gantt .p-gl,html body .p-root .p-gl{fill:#0f2a4a!important}
+html body .p-root #crit-gantt .p-gd{fill:#0f6fd1!important}
+html body .p-root .p-today-t,html body .p-root #perm-gantt .p-today-t{fill:#c93b3b!important}
+html body .p-root .p-cp-link path{stroke:rgba(210,63,63,.45)!important}
+html body .p-root .p-tip{background:#ffffff!important;color:#0f2a4a!important;border-color:#cfd9e6!important}
+html body .p-root .p-tip .p-tt{color:#0f6fd1!important}
+html body .p-root .p-crit-days,html body .p-root #sc-tiles .p-v.p-crit-days{color:#d23f3f!important}
+html body .p-root .p-crit-rep{color:#b7860b!important}
+html body .p-snap{color:#5b6b80!important}
