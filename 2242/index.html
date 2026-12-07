@@ -6321,11 +6321,11 @@ html, body { background: rgb(10, 26, 51) !important; }
   <section class="p-sec" id="workmap" data-tabpanel="workmap" hidden>
     <p class="p-note" id="wk-note" hidden>موقف أعمال الخط على المسار مقسماً بين كل منهولين، من طلبات استلام الأعمال (WIR) في سجل المقاول AP418 - Logs.xlsx حتى 18/11/2026، ومسار الخط وطريقة التنفيذ (حفر مكشوف أو دفع نفقي) من ملف rout_sw_AS.kmz. حسب إفادة مهندس الإشراف (18/11/2026): من MH20 إلى MH39 ومن MH47 إلى MH52 منتهية، ومن MH15 إلى MH18 ومن MH39 إلى MH40 جارٍ العمل بها، والدفع النفقي بين MH41 وMH44 مقسم إلى قطاعين: القطاع 1 (الأفقي) لم يبدأ والقطاع 2 (الرأسي) جارٍ العمل به. باقي الأجزاء: منتهٍ (أخضر) إذا اعتُمد فيه تركيب الأنابيب والردم، وجارٍ (أصفر) إذا وُجد فيه طلب حفر أو فرشة أو تركيب أنابيب أو ردم.</p>
     <div class="p-tiles" id="works-tiles">
-      <div class="p-card p-tile" id="t-wk-done"><span class="p-label">حفر مكشوف منتهٍ (م.ط)</span><span class="p-v p-good" data-draw="wk_open_done" data-source="works_stats" data-field="open_done" data-row="0">—</span><span class="p-sub"><span data-draw="wk_open_done_pct" data-source="works_stats">—</span> من طول الحفر المكشوف · <span data-draw="wk_done_stretches" data-source="works_stats" data-field="done_stretches" data-row="0">—</span> مقطعاً بين المناهل</span><span class="p-sub">عدد المواسير المركبة: <span data-draw="dr_pipes" data-source="daily_reports">—</span></span></div>
-      <div class="p-card p-tile" id="t-wk-wip"><span class="p-label">حفر مكشوف جارٍ العمل به (م.ط)</span><span class="p-v p-warn" data-draw="wk_open_wip" data-source="works_stats" data-field="open_wip" data-row="0">—</span><span class="p-sub"><span data-draw="wk_wip_stretches" data-source="works_stats" data-field="wip_stretches" data-row="0">—</span> مقطعاً بين المناهل</span></div>
-      <div class="p-card p-tile" id="t-wk-ns"><span class="p-label">حفر مكشوف لم يبدأ (م.ط)</span><span class="p-v" data-draw="wk_open_ns" data-source="works_stats" data-field="open_ns" data-row="0">—</span><span class="p-sub">من إجمالي <span data-draw="wk_open_total" data-source="works_stats" data-field="open_total" data-row="0">—</span> م حفر مكشوف</span></div>
-      <div class="p-card p-tile" id="t-wk-tun"><span class="p-label">دفع نفقي منفذ (م.ط)</span><span class="p-v p-good" data-draw="wk_tun_now" data-source="weekly daily_reports">—</span><span class="p-sub"><span data-draw="wk_tun_asof" data-source="weekly daily_reports"></span> · من <span data-draw="wk_tunnel_total" data-source="works_stats" data-field="tunnel_total" data-row="0">—</span> م دفع نفقي حسب المسار · طول الخط <span data-draw="wk_total" data-source="works_stats" data-field="total" data-row="0">—</span> م</span></div>
-    </div>
+      <div class="p-card p-tile" id="t-wk-done"><span class="p-label">حفر مكشوف منتهٍ (م.ط)</span><span class="p-v p-good" data-draw="wk_open_done" data-source="works_stats" data-field="open_done" data-row="0">—</span></div>
+      <div class="p-card p-tile" id="t-wk-tun"><span class="p-label">دفع نفقي منفذ (م.ط)</span><span class="p-v p-good" data-draw="wk_tun_now" data-source="weekly daily_reports">—</span></div>
+      <div class="p-card p-tile" id="t-wk-wip"><span class="p-label">حفر مكشوف جارٍ العمل به (م.ط)</span><span class="p-v p-warn" data-draw="wk_open_wip" data-source="works_stats" data-field="open_wip" data-row="0">—</span></div>
+      <div class="p-card p-tile" id="t-wk-twip"><span class="p-label">دفع نفقي جارٍ العمل به (م.ط)</span><span class="p-v p-warn" data-draw="wk_tunnel_wip" data-source="works_stats" data-field="tunnel_wip" data-row="0">—</span></div>
+        </div>
     <div class="p-card" id="works-card">
       <div class="p-cardhead">
         <h2 class="p-h">خريطة موقف الأعمال على مسار الخط</h2>
@@ -8358,7 +8358,7 @@ dash.calc('works_stats', {
     if (dr.length) lastPipe = Math.max(isFinite(lastPipe) ? lastPipe : 0, +dr[dr.length - 1].pipe_installed_m);
     const done = isFinite(lastPipe) && lastPipe > 0 ? lastPipe : sum('open', 'DONE');
     return [{open_total: sum('open'), open_done: done, open_wip: sum('open', 'WIP'), open_ns: Math.max(0, sum('open') - done - sum('open', 'WIP')),
-      tunnel_total: sum('tunnel'), done_stretches: stretch('DONE'), wip_stretches: stretch('WIP'),
+      tunnel_total: sum('tunnel'), tunnel_wip: sum('tunnel', 'WIP'), done_stretches: stretch('DONE'), wip_stretches: stretch('WIP'),
       total: +d3.sum(segs, x => +x.length_m).toFixed(0)}];
   }
 });
@@ -8376,7 +8376,7 @@ dash.calc('works_stats', {
   const filt = () => { const f = window.__wkF || {}; return s => (!f.kind || s.kind === f.kind) && (!f.status || s.status === f.status); };
 
   const tile = (name, field, fmt) => dash.draw(name, e => { const r = one('works_stats'); const v = r ? r[field] : null; e.textContent = v == null ? '—' : (fmt ? fmt(v) : km(+v)); });
-  ['open_total', 'open_done', 'open_wip', 'open_ns', 'tunnel_total', 'total'].forEach(f => tile('wk_' + f, f));
+  ['open_total', 'open_done', 'open_wip', 'open_ns', 'tunnel_total', 'tunnel_wip', 'total'].forEach(f => tile('wk_' + f, f));
   ['done_stretches', 'wip_stretches'].forEach(f => tile('wk_' + f, f, v => P.f0(+v)));
   P.val('wk_tun_done', 'tunneling_m', v => d3.format(',.1f')(v));
   dash.draw('wk_open_done_pct', e => { const r = one('works_stats'); e.textContent = r && r.open_total ? d3.format('.1f')(r.open_done / r.open_total * 100) + '%' : '—'; });
