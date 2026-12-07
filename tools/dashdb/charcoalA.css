@@ -1,0 +1,203 @@
+/* Theme 2 – charcoal (07/12/2026): neutral dark page, charcoal cards, white text,
+   with blue / yellow / red / green in values, charts and icons. Loaded last. */
+:root:root{background:#141619!important;color-scheme:dark}
+html body{background:#141619!important}
+html body .p-root{color-scheme:dark;
+  --color-bg:#1a1d21;--color-panel:#1f2328;--color-fg:#f2f4f7;--color-fg-muted:#9aa3ae;--color-link:#5aa9ff;
+  --color-border-line:#2e333a;--color-ok:#3ddc84;--color-warn:#ffcc33;--color-bad:#ff6b6b;
+  --cds-text-secondary:#9aa3ae;--cds-chart-axis:rgba(255,255,255,.22);--cds-chart-grid:rgba(255,255,255,.07);
+  --cds-chart-muted:#6b7480;--cds-chart-reference:#9aa3ae;--cds-surface-popover:#262b31;--cds-border:#3a4048;
+  --cds-shadow-popover:0 8px 22px rgba(0,0,0,.45);--p-acc-b:#4c9bff;--p-acc-l:#5aa9ff;--p-b2:#3a4048;
+  --cds-chart-categorical-1:#4c9bff;--cds-chart-categorical-2:#ffcc33;--cds-chart-categorical-3:#3ddc84;
+  --cds-chart-categorical-4:#ff6b6b;--cds-chart-categorical-5:#f472b6;--cds-chart-categorical-6:#2bc4b0;
+  --cds-chart-categorical-7:#a78bfa;--cds-chart-categorical-8:#ff8a4c;
+  --L-blue:#4c9bff;--L-green:#3ddc84;--L-amber:#ffcc33;--L-red:#ff6b6b;
+  --L-green-t:#3ddc84;--L-amber-t:#ffcc33;--L-red-t:#ff6b6b;color:var(--color-fg)}
+
+/* page background: the Makkah photo shown clearly as a header band (clock tower visible), fading into the light page under the title */
+html body .p-root .p-bg{position:absolute!important;inset:0 0 auto 0!important;height:380px!important;background-color:#141619!important;
+  background-size:cover!important;background-position:center 0%!important;filter:none!important;border-radius:0 0 14px 14px}
+html body .p-root .p-bg::after{background:linear-gradient(180deg,rgba(20,22,25,0) 0%,rgba(20,22,25,0) 42%,rgba(20,22,25,.82) 70%,#141619 100%)!important}
+html body .p-root .p-head{padding-top:190px!important}
+
+/* header */
+html body .p-root .p-head .p-title{color:#f2f4f7!important;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.6)!important}
+html body .p-root .p-head .p-code{color:#ffd666!important;font-weight:700;align-self:flex-start;background:rgba(30,26,12,.85);border:1px solid rgba(255,204,51,.5);border-radius:999px;padding:2px 12px}
+html body .p-root .p-head .p-en{color:#dfe4ea!important;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+html body .p-root .p-dates b{color:#f2f4f7!important}
+html body .p-lang{background:#1f2328!important;color:#f2f4f7!important;-webkit-text-fill-color:#f2f4f7;border-color:#3a4048!important;box-shadow:0 2px 8px rgba(0,0,0,.12)!important}
+
+/* tab bar */
+html body .p-root .p-bar{background:rgba(26,29,33,.96)!important;border:1px solid #2e333a!important;box-shadow:0 2px 10px rgba(0,0,0,.07)!important}
+html body .p-root .p-tabs .p-tab{color:#9aa3ae!important}
+html body .p-root .p-tabs .p-tab:hover{color:#f2f4f7!important}
+html body .p-root .p-tabs .p-tab.is-on{color:#4c9bff!important;border-bottom-color:#4c9bff!important}
+html body .p-root select,html body .p-root .dash-select,html body .p-root input[type="text"],html body .p-root input[type="search"]{background:#1f2328!important;color:#f2f4f7!important;border:1px solid #3a4048!important}
+html body .p-root select option{background:#1f2328!important;color:#f2f4f7!important}
+html body .p-root #weekpick.p-dd{background:rgba(255,204,51,.12)!important;border-color:rgba(255,204,51,.5)!important;color:#ffd666!important}
+html body .p-root #weekpick.p-dd svg{stroke:#ffcc33!important}
+html body .p-root #weekpick.p-dd .p-dd-l{color:#ffd666!important}
+html body .p-root #weekpick.p-dd select{background:#1f2328!important;border-color:rgba(255,204,51,.5)!important;color:#f2f4f7!important}
+
+/* cards and tiles */
+html body .p-root .p-card,html body .p-root .p-info .p-tile,html body .p-root #info-tiles .p-party,html body .p-root .p-take,html body .p-root .p-goal-card{
+  background:#1f2328!important;color:#f2f4f7;border-color:#2e333a!important;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06)!important}
+html body .p-root .p-hl,html body .p-root .p-goal-card .p-hl{background:#23282e!important;border-color:#2e333a!important}
+html body .p-root .p-sec>.p-note,html body .p-root #notes{background:#1f2328!important;border-color:#2e333a!important;color:#9aa3ae!important}
+html body .p-root .p-tile .p-label,html body .p-root .p-label{color:#9aa3ae!important}
+html body .p-root .p-tile .p-v:not(.p-good):not(.p-bad):not(.p-warn):not(.p-flat){color:#f2f4f7!important}
+html body .p-root .p-sub,html body .p-root .p-legend,html body .p-root .p-note{color:#9aa3ae}
+html body .p-root .p-take b,html body .p-root .p-goal-card .p-hl .p-v{color:#f2f4f7!important}
+html body .p-root .p-good{color:var(--color-ok)!important}
+html body .p-root .p-bad{color:var(--color-bad)!important}
+html body .p-root .p-warn{color:var(--color-warn)!important}
+
+/* colour cycle: top strip, icon and value of each tile / component in green, amber, red, blue */
+html body .p-root .p-tiles>.p-tile:nth-child(4n+1),html body .p-root .p-comps>div.p-comp:nth-of-type(4n+1),html body .p-root #info-tiles>.p-party:nth-child(4n+1){--acc:var(--L-blue);--acc-t:var(--L-blue)}
+html body .p-root .p-tiles>.p-tile:nth-child(4n+2),html body .p-root .p-comps>div.p-comp:nth-of-type(4n+2),html body .p-root #info-tiles>.p-party:nth-child(4n+2){--acc:var(--L-green);--acc-t:var(--L-green-t)}
+html body .p-root .p-tiles>.p-tile:nth-child(4n+3),html body .p-root .p-comps>div.p-comp:nth-of-type(4n+3),html body .p-root #info-tiles>.p-party:nth-child(4n+3){--acc:var(--L-amber);--acc-t:var(--L-amber-t)}
+html body .p-root .p-tiles>.p-tile:nth-child(4n+4),html body .p-root .p-comps>div.p-comp:nth-of-type(4n+4),html body .p-root #info-tiles>.p-party:nth-child(4n+4){--acc:var(--L-red);--acc-t:var(--L-red-t)}
+html body .p-root .p-tiles>.p-tile,html body .p-root .p-comps>div.p-comp,html body .p-root #info-tiles>.p-party{border-top:3px solid var(--acc,#4c9bff)!important;border-inline-start:1px solid #2e333a!important}
+html body .p-root .p-tiles>.p-tile::before,html body .p-root .p-tile::before{background:color-mix(in srgb,var(--acc,#4c9bff) 18%,#1f2328)!important;border-color:color-mix(in srgb,var(--acc,#4c9bff) 40%,#1f2328)!important}
+html body .p-root .p-tile::after{background:var(--acc,#4c9bff)!important}
+html body .p-root .p-tiles>.p-tile .p-v:not(.p-good):not(.p-bad):not(.p-warn):not(.p-flat),html body .p-root .p-comps>div.p-comp .p-comp-qv{color:var(--acc-t,#f2f4f7)!important}
+html body .p-root .p-comps>div.p-comp .p-comp-ic{background:color-mix(in srgb,var(--acc,#4c9bff) 18%,#1f2328)!important;border-color:color-mix(in srgb,var(--acc,#4c9bff) 40%,#1f2328)!important}
+html body .p-root .p-comps>div.p-comp .p-comp-ic svg{stroke:var(--acc,#4c9bff)!important}
+html body .p-root .p-comps>div.p-comp-total{--acc:#6b7480;background:#23282e!important;border-color:#3a4048!important}
+/* the main progress tiles keep their meaning: actual green, planned amber, baseline blue */
+html body .p-root #ov-tiles>#t-actual{--acc:var(--L-green);--acc-t:var(--L-green-t)}
+html body .p-root #ov-tiles>#t-planned{--acc:var(--L-amber);--acc-t:var(--L-amber-t)}
+html body .p-root #ov-tiles>#t-plbl{--acc:var(--L-blue);--acc-t:var(--L-blue)}
+html body .p-root #ov-tiles>#t-var{--acc:var(--L-red);--acc-t:#f2f4f7}
+
+/* section headings: icon tile in the colour cycle */
+html body .p-root .p-h,html body .p-root .p-sec-h,html body .p-root .p-sec-h2,html body .p-root .p-h3{color:#f2f4f7!important}
+html body .p-root .p-sec>*:nth-child(4n+1),html body .p-root .p-two>*:nth-child(2n+1){--hc:var(--L-blue)}
+html body .p-root .p-sec>*:nth-child(4n+2),html body .p-root .p-two>*:nth-child(2n+2){--hc:var(--L-green)}
+html body .p-root .p-sec>*:nth-child(4n+3){--hc:var(--L-amber)}
+html body .p-root .p-sec>*:nth-child(4n+4){--hc:var(--L-red)}
+html body .p-root .p-h::before,html body .p-root .p-sec-h::before,html body .p-root .p-sec-h2::before{background:color-mix(in srgb,var(--hc,#4c9bff) 18%,#1f2328)!important;border-color:color-mix(in srgb,var(--hc,#4c9bff) 40%,#1f2328)!important}
+html body .p-root .p-h::after,html body .p-root .p-sec-h::after,html body .p-root .p-sec-h2::after{background:var(--hc,#4c9bff)!important}
+html body .p-root .p-sec>.p-h{background:#1f2328!important;border-color:#2e333a!important;box-shadow:0 2px 8px rgba(0,0,0,.07)!important}
+html body .p-root .p-sec>.p-h::before{background:#4c9bff!important;border-color:#4c9bff!important}
+html body .p-root .p-sec>.p-h::after{background:#ffffff!important}
+
+/* tables */
+html body .p-root .p-table th{color:#b8c0ca!important;background:#252a30!important;border-bottom-color:#2e333a!important}
+html body .p-root .p-table td{border-bottom-color:#2a2f36!important;color:#f2f4f7}
+html body .p-root .p-table tbody tr:hover td{background:#262c33!important}
+html body .p-root .p-table tr.is-sel td{background:#1f2c3d!important}
+html body .p-root .p-table tr.p-sel td{background:rgba(255,204,51,.14)!important}
+html body .p-root #inv-table tfoot th{color:#f2f4f7!important;border-top-color:#3a4048!important}
+html body .p-root .p-daily2 th.p-gh{color:#f2f4f7!important;background:#232d3a!important;border-inline-start-color:#3a4048!important}
+html body .p-root .p-daily2 td.p-gs{border-inline-start-color:#3a4048!important}
+html body .p-root .p-daily2 td.p-act{color:var(--L-green-t)!important}
+html body .p-root .p-cmp-g td{color:#f2f4f7!important;background:#232d3a!important}
+html body .p-root .p-wbs-l0 td{background:#1f2c3d!important}
+html body .p-root .p-wbs-l1 td{background:#20262d!important}
+html body .p-root .p-wbs-tg{color:#4c9bff!important}
+html body .p-root .p-pill{background:#1f2328!important;border-color:#3a4048;color:#f2f4f7}
+html body .p-root a,html body .p-root .p-wh-link,html body .p-root .p-wh-open,html body .p-root .p-team-link{color:#4c9bff!important}
+
+/* bars, buttons, pies */
+html body .p-root .p-track,html body .p-root .p-st-bar,html body .p-root .p-cmp-track,html body .p-root .p-comp-bar{background:#2a2f36!important}
+html body .p-root .p-comp-bar i{background:linear-gradient(90deg,#3ddc84,#1f7a4a)!important}
+html body .p-root .p-comp-t{color:#f2f4f7!important}
+html body .p-root .p-comp-vv{color:#f2f4f7!important}
+html body .p-root .p-comp-val{border-top-color:#2e333a!important}
+html body .p-root .p-comp-pct{color:#ffd666!important;background:rgba(255,204,51,.14)!important;border-color:rgba(255,204,51,.5)!important}
+html body .p-root .p-comp-d,html body .p-root .p-comp-ref{color:#9aa3ae!important}
+html body .p-root .p-cmp-act{background:linear-gradient(90deg,#3ddc84,#3ddc84)!important}
+html body .p-root .p-cmp-plan,html body .p-root .p-cmp-lg-plan{background:rgba(255,204,51,.55)!important}
+html body .p-root .p-cmp-lg-act{background:#3ddc84!important}
+html body .p-root .p-cmp-kv b{color:#f2f4f7!important}
+html body .p-root .p-cmp-kv b.p-good{color:var(--color-ok)!important}
+html body .p-root .p-cmp-kv b.p-bad{color:var(--color-bad)!important}
+html body .p-root .p-pie-bg{fill:#2a2f36!important}
+html body .p-root .p-pie-act{fill:#3ddc84!important}
+html body .p-root .p-pie-plan{fill:rgba(255,204,51,.6)!important}
+html body .p-root .p-pie-v{fill:#f2f4f7!important}
+html body .p-root .p-btn,html body .p-root .p-map-btn{background:#1f2328!important;color:#f2f4f7!important;border-color:#3a4048!important}
+html body .p-root .p-btn:hover{background:#262c33!important}
+html body .p-root .p-tog,html body .p-root .p-blsw{background:#1f2328!important;color:#f2f4f7!important;border-color:#3a4048!important}
+html body .p-root.p-show-bl .p-blsw{background:#1f2c3d!important;border-color:#4c9bff!important;color:#4c9bff!important}
+html body .p-root .p-blsw input{accent-color:#4c9bff}
+html body .p-root .p-export{background:#1f2328!important;color:#f2f4f7!important;border-color:#3a4048!important}
+html body .p-root .p-export-msg{color:#9aa3ae!important}
+
+/* parties, goal */
+html body .p-root .p-party .p-pname{color:#f2f4f7!important}
+html body .p-root .p-party .p-label,html body .p-root #info-tiles .p-party .p-label{color:#9aa3ae!important}
+html body .p-root .p-logo{border-color:#ffffff!important;box-shadow:none}
+html body .p-root .p-goal{color:#f2f4f7!important}
+
+/* chart text and marks */
+html body .p-root svg .tick text,html body .p-root .p-chart svg text:not([fill]),html body .p-root .p-chart .p-axis text{fill:#9aa3ae!important}
+html body .p-root #crit-gantt .p-gl,html body .p-root #perm-gantt .p-gl,html body .p-root .p-gl{fill:#f2f4f7!important}
+html body .p-root #crit-gantt .p-gd{fill:#4c9bff!important}
+html body .p-root .p-today-t,html body .p-root #perm-gantt .p-today-t{fill:#ff8080!important}
+html body .p-root .p-cp-link path{stroke:rgba(210,63,63,.45)!important}
+html body .p-root .p-tip{background:#1f2328!important;color:#f2f4f7!important;border-color:#3a4048!important}
+html body .p-root .p-tip .p-tt{color:#4c9bff!important}
+html body .p-root .p-crit-days,html body .p-root #sc-tiles .p-v.p-crit-days{color:#ff6b6b!important}
+html body .p-root .p-crit-rep{color:#ffcc33!important}
+html body .p-snap{color:#9aa3ae!important}
+
+/* Style A (07/12/2026): calm cool accents – blue, teal, violet and sky in numbers, icons and charts;
+   status colours without red or yellow: violet for pending / under review, rose for rejected */
+html body .p-root{--L-blue:#5aa9ff;--L-green:#2bc4b0;--L-amber:#a78bfa;--L-red:#7dd3fc;
+  --L-green-t:#2bc4b0;--L-amber-t:#b9a6fb;--L-red-t:#7dd3fc;
+  --color-ok:#2bc4b0;--color-warn:#a78bfa;--color-bad:#e48fb3;--p-acc-b:#5aa9ff;
+  --cds-chart-categorical-1:#a78bfa;--cds-chart-categorical-2:#8fb8ff;--cds-chart-categorical-3:#2bc4b0;
+  --cds-chart-categorical-4:#6b7480;--cds-chart-categorical-5:#7dd3fc;--cds-chart-categorical-6:#5aa9ff;
+  --cds-chart-categorical-7:#c4b5fd;--cds-chart-categorical-8:#94a3b8}
+html body .p-root #ov-tiles>#t-planned{--acc:#8fb8ff;--acc-t:#8fb8ff}
+html body .p-root #ov-tiles>#t-plbl{--acc:#a78bfa;--acc-t:#b9a6fb}
+html body .p-root #ov-tiles>#t-var{--acc:#7dd3fc;--acc-t:#f2f4f7}
+html body .p-root #weekpick.p-dd{background:rgba(90,169,255,.12)!important;border-color:rgba(90,169,255,.45)!important;color:#9ccbff!important}
+html body .p-root #weekpick.p-dd svg{stroke:#5aa9ff!important}
+html body .p-root #weekpick.p-dd .p-dd-l{color:#9ccbff!important}
+html body .p-root #weekpick.p-dd select{background:#1f2328!important;border-color:rgba(90,169,255,.45)!important;color:#f2f4f7!important}
+html body .p-root .p-head .p-code{color:#9ccbff!important;background:rgba(14,24,38,.85)!important;border-color:rgba(90,169,255,.45)!important}
+html body .p-root .p-comp-pct{color:#9ccbff!important;background:rgba(90,169,255,.14)!important;border-color:rgba(90,169,255,.45)!important}
+html body .p-root .p-comp-bar i{background:linear-gradient(90deg,#1f8f80,#2bc4b0)!important}
+html body .p-root .p-cmp-act{background:linear-gradient(90deg,#1f8f80,#2bc4b0)!important}
+html body .p-root .p-cmp-lg-act{background:#2bc4b0!important}
+html body .p-root .p-cmp-plan,html body .p-root .p-cmp-lg-plan{background:rgba(143,184,255,.5)!important}
+html body .p-root .p-pie-act{fill:#2bc4b0!important}
+html body .p-root .p-pie-plan{fill:rgba(143,184,255,.55)!important}
+html body .p-root .p-sec>.p-h::before{background:#5aa9ff!important;border-color:#5aa9ff!important}
+html body .p-root .p-table tr.p-sel td{background:rgba(90,169,255,.14)!important}
+html body .p-root .p-crit-days,html body .p-root #sc-tiles .p-v.p-crit-days{color:#e48fb3!important}
+html body .p-root .p-crit-rep{color:#a78bfa!important}
+html body .p-root .p-today-t,html body .p-root #perm-gantt .p-today-t{fill:#e48fb3!important}
+html body .p-root .p-today{stroke:#e48fb3!important}
+html body .p-root .p-cp-link path{stroke:rgba(228,143,179,.4)!important}
+/* shapes drawn with fixed colours: works status, critical path, permits */
+html body .p-root [stroke="#2e9e5b"]{stroke:#1fb5a0!important}
+html body .p-root [fill="#2e9e5b"]{fill:#1fb5a0!important}
+html body .p-root [stroke="#f2c200"],html body .p-root [stroke="#e0a100"]{stroke:#8b6cf0!important}
+html body .p-root [fill="#f2c200"],html body .p-root [fill="#e0a100"]{fill:#8b6cf0!important}
+html body .p-root [stroke="#e05353"]{stroke:#8b6cf0!important}
+html body .p-root [fill="#e05353"]{fill:#8b6cf0!important}
+html body .p-root #works-map [stroke="#e05353"],html body .p-root #works-strip [stroke="#e05353"]{stroke:#8a99ad!important}
+html body .p-root #works-map [fill="#e05353"],html body .p-root #works-strip [fill="#e05353"]{fill:#8a99ad!important}
+html body .p-root #crit-gantt [fill="#e05353"]{fill:#5aa9ff!important}
+html body .p-root #crit-gantt [fill="#e0a100"]{fill:#a78bfa!important}
+html body .p-root [style*="rgb(46, 158, 91)"]{background:#1fb5a0!important;border-color:#1fb5a0!important}
+html body .p-root [style*="rgb(242, 194, 0)"],html body .p-root [style*="rgb(224, 161, 0)"]{background:#8b6cf0!important;border-color:#8b6cf0!important}
+html body .p-root span.p-pill[style*="rgb(46, 158, 91)"],html body .p-root span.p-pill[style*="rgb(242, 194, 0)"],html body .p-root span.p-pill[style*="rgb(224, 161, 0)"]{background:transparent!important}
+html body .p-root .p-sw-WDONE,html body .p-root .p-sw-ACT{background:#1fb5a0!important}
+html body .p-root .p-sw-WWIP,html body .p-root .p-sw-SOON{background:#8b6cf0!important}
+html body .p-root .p-sw-WTUN{background:repeating-linear-gradient(90deg,#8a99ad 0 7px,transparent 7px 10px)!important}
+html body .p-root .p-sw-CNOW{background:#a78bfa!important}
+html body .p-root .p-sw-CNEXT{background:#5aa9ff!important}
+html body .p-root .p-wk-seg.p-wk-st-DONE{stroke:#1fb5a0!important}
+html body .p-root .p-wk-seg.p-wk-st-WIP{stroke:#8b6cf0!important}
+html body .p-root .p-wk-seg.p-wk-tunnel.p-wk-st-NS{stroke:#8a99ad!important}
+html body .p-root .p-route-tunnel{stroke:#8b6cf0!important}
+html body .p-root .p-sw-RTUN{background:repeating-linear-gradient(90deg,#8b6cf0 0 6px,transparent 6px 9px)!important}
+html body .p-root [style*="rgb(224, 83, 83)"]{background:#8a99ad!important;border-color:#8a99ad!important}
+html body .p-root #cp-table [style*="rgb(224, 83, 83)"]{background:#5aa9ff!important;border-color:#5aa9ff!important}
+html body .p-root #cp-table [style*="rgb(224, 161, 0)"]{background:#a78bfa!important;border-color:#a78bfa!important}
+html body .p-root span.p-pill[style*="rgb(224, 83, 83)"]{background:transparent!important}
