@@ -10512,5 +10512,8 @@ html body .p-root .p-sw-TR{background:#5b7aa6!important}
 
 /* header photo (07/12/2026): Makkah clock tower shown whole, crescent to clock; the band keeps the photo proportions and the title sits at its foot */
 html body .p-root div.p-bg{height:auto!important;aspect-ratio:1440/900;background-position:center top!important}
-html body .p-root .p-head{padding-top:max(150px,calc((100vw - 80px)*.625 - 230px))!important}
+html body .p-root .p-head{padding-top:170px!important}
+/* content sits over the photo (user, 07/12/2026): title, tabs and first cards in the first screen, the tower showing through */
+html body .p-root .p-bg::after{background:linear-gradient(180deg,rgba(20,22,25,0) 0%,rgba(20,22,25,.1) 20%,rgba(20,22,25,.45) 35%,rgba(20,22,25,.6) 60%,rgba(20,22,25,.85) 85%,#141619 100%)!important}
+html body .p-root .p-tiles>.p-tile,html body .p-root .p-card{background:rgba(31,35,40,.78)!important;backdrop-filter:blur(6px)}
 </style></body></html>
