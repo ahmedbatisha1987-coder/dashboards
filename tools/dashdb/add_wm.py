@@ -9,6 +9,11 @@ ITEMS = {'2094': ('tb_jack:الدفع النفقي (Jacking)|tb_carrier:أنبو
          '2242': ('tb_jack:الدفع النفقي وتركيب الأنابيب|tb_thrust_pit:غرف الدفع والاستقبال',
                   'exc:الحفر|pipe:تركيب الأنابيب|bedding:الفرشة|backfill:الردم|asphalt:الأسفلت|chambers:غرف التفتيش (المناهل)', 'الحفر المكشوف وغرف التفتيش')}
 tb, oc, octitle = ITEMS[proj]
+QTR = ('      <h3 class="p-h3">كل ربع سنة حتى نهاية المشروع (المخطط)</h3>\n'
+       '      <div class="p-legend p-pc-lg"><span><i data-wm-ci="1" class="p-sq"></i>المخطط خلال الربع</span><span><i data-wm-ci="1"></i>المخطط التراكمي</span></div>\n'
+       '      <div class="p-chart p-pchart" data-draw="wmq_{g}" data-source="daily_plan weekly"></div>\n'
+       '      <button type="button" class="p-btn p-wm-tog" aria-expanded="false">عرض الجدول ▼</button>\n'
+       '      <div class="p-tw" hidden><table class="p-table p-daily2"><thead><tr><th>الفترة</th><th>المخطط خلال الربع</th><th>المخطط التراكمي</th></tr></thead><tbody data-draw="wmqt_{g}" data-source="daily_plan weekly"></tbody></table></div>\n')
 def card(g, title, its, dflt):
     return (f'<div class="p-card p-wm-card" id="wm-{g}-card" data-group="{g}" data-items="{its}" data-default="{dflt}">\n'
             f'      <h2 class="p-h">{title}: المخطط الشهري مقابل الفعلي الشهري</h2>\n'
@@ -18,7 +23,8 @@ def card(g, title, its, dflt):
             '      <button type="button" class="p-btn p-wm-tog" aria-expanded="false">عرض الجدول ▼</button>\n'
             '      <div class="p-tw" hidden><table class="p-table p-daily2"><thead><tr><th>الشهر</th><th>المخطط الشهري</th><th>المخطط التراكمي</th><th>الفعلي الشهري</th><th>الفعلي التراكمي</th><th>الفرق التراكمي</th></tr></thead>'
             f'<tbody data-draw="wmt_{g}" data-source="daily_plan daily_actual weekly"></tbody></table></div>\n'
-            '      <p class="p-note">الكميات الشهرية مجموع المخطط اليومي في البرنامج المعدل R1 والفعلي اليومي (الموزع من التقارير) لكل شهر، حتى تاريخ البيانات، ثم المخطط فقط لباقي الشهر و6 أشهر قادمة. الخطان تراكميان (المحور الأيمن).</p>\n'
+            + QTR.format(g=g) +
+            '      <p class="p-note">الشهري من بداية المشروع حتى 6 أشهر بعد تاريخ البيانات (الفعلي حتى تاريخ البيانات)، والربع سنوي بعد ذلك حتى نهاية البرنامج المعدل. المخطط من البرنامج المعدل R1، والفعلي اليومي موزع من التقارير. الخطان تراكميان (المحور الأيمن).</p>\n'
             '    </div>\n    ')
 NEW = card('tb', 'الدفع النفقي', tb, 'tb_jack') + card('oc', octitle, oc, 'pipe')
 # remove a previous run
@@ -40,7 +46,9 @@ DIC = {f'الدفع النفقي: المخطط الشهري مقابل الفع�
        'المخطط الشهري': 'Monthly planned', 'الفعلي الشهري': 'Monthly actual', 'المخطط التراكمي': 'Cumulative planned', 'الفرق التراكمي': 'Cumulative difference',
        'عرض الجدول ▼': 'Show table ▼', 'إخفاء الجدول ▲': 'Hide table ▲', 'أنبوب الدكتايل داخل النفق': 'Ductile pipe inside the tunnel', 'غرف الدفع والاستقبال': 'Thrust and receiving pits',
        'غرف المحابس': 'Valve chambers', 'غرف التفتيش (المناهل)': 'Manholes', 'الدفع النفقي وتركيب الأنابيب': 'Tunnelling and pipe installation', 'الدفع النفقي (Jacking)': 'Pipe jacking',
-       'لا توجد كميات مخططة أو منفذة لهذا البند': 'No planned or executed quantities for this item'}
+       'لا توجد كميات مخططة أو منفذة لهذا البند': 'No planned or executed quantities for this item',
+       'كل ربع سنة حتى نهاية المشروع (المخطط)': 'Each quarter to the end of the project (planned)', 'المخطط خلال الربع': 'Planned in the quarter', 'الفترة': 'Period'}
+DIC = {a: b for a, b in DIC.items() if '"' + a + '"' not in h[h.find('const DICT = {'):h.find('const DICT = {') + 200000]}
 import json
 k = h.find('const DICT = {')
 if k > 0:
