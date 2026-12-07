@@ -7227,9 +7227,10 @@ summary.p-h::-webkit-details-marker { display: none; }
     <div class="p-card" id="sp-table-card">
       <div class="p-cardhead">
         <h2 class="p-h">سجل التوريدات</h2>
-        <select class="dash-select" data-draw="supplyMatSel" data-source="supply_by_mat" aria-label="المادة"></select>
+        <select class="dash-select" data-draw="supplyMatSel" data-source="supply_by_mat" aria-label="المادة" hidden></select>
+        <button type="button" class="p-btn p-tog" aria-expanded="false" aria-controls="sp-table">إظهار التفاصيل ▼</button>
       </div>
-      <div class="p-tw">
+      <div class="p-tw" hidden>
         <table class="p-table" data-source="supplies" data-row-key="id" id="sp-table">
           <thead><tr><th data-field="ref">رقم التوريد (MIR)</th><th data-field="date">تاريخ التوريد</th><th data-field="material">المادة</th><th data-field="qty">الكمية</th><th data-field="unit">الوحدة</th><th data-field="qty_text">الكمية كما في السجل</th><th data-field="supplier">المورد / المصنع</th></tr></thead>
           <tbody data-draw="supplyBody" data-source="supplies"></tbody>
@@ -9865,7 +9866,7 @@ dash.calc('invoice_stats', {
 // ---------- approvals page: show / hide the detailed submittal registers (start folded) ----------
 (function(){
   const root = document.querySelector('.p-root'); if (!root) return;
-  ['pl-table', 'mar-table', 'shd-table', 'sub-table'].forEach(id => {
+  ['pl-table', 'mar-table', 'shd-table', 'sub-table', 'sp-table'].forEach(id => {
     const t = root.querySelector('#' + id); if (!t) return;
     const tw = t.closest('.p-tw'); if (!tw) return;
     const head = tw.previousElementSibling; if (!head || !head.classList.contains('p-cardhead')) return;
