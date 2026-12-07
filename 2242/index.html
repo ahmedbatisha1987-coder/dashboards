@@ -6223,7 +6223,7 @@ html, body { background: rgb(10, 26, 51) !important; }
     </div>
     <div class="p-card" id="components-card">
       <h2 class="p-sec-h">مكونات المشروع</h2>
-      <div class="p-comps" data-draw="componentsGrid" data-source="components" id="components-grid"></div>
+      <div class="p-clist" role="list" data-draw="componentsList" data-source="components" id="components-grid"></div>
     </div>
   </section>
 
@@ -8364,6 +8364,53 @@ dash.calc('invoice_stats', {
   root.querySelectorAll('.p-ptog').forEach(b => { const tw = b.nextElementSibling; if (!tw) return;
     b.addEventListener('click', () => { const open = tw.hidden; tw.hidden = !open; b.textContent = open ? 'إخفاء الجدول ▲' : 'عرض الجدول ▼'; b.setAttribute('aria-expanded', open ? 'true' : 'false'); }); });
 })(window.P);
+</script><script id="cl-js">// ---------- project information: components as a ranked list with share-of-contract bars (07/12/2026) ----------
+// One row per component, highest value first: icon, name, quantity, a bar scaled to the largest component, and the share of the contract and the value.
+// The description and BOQ item show on hover. Shares are rounded to 2 decimals by largest remainder so the rows add up to exactly 100.00%.
+(function(){
+  const ICONS = {
+    tunnel: ['M2 20h20', 'M3 20a9 9 0 0 1 18 0', 'M7 20a5 5 0 0 1 10 0'],
+    pipe: ['M2 9h14v6H2', 'M16 7h3v10h-3z', 'M19 12h3'],
+    branch: ['M2 16h20', 'M12 16V6', 'M9 6h6', 'M5 13v6', 'M19 13v6'],
+    valve: ['M2 12h4', 'M18 12h4', 'M6 7l12 10V7L6 17z', 'M12 12V4', 'M9 4h6'],
+    chamber: ['M4 8h16v12H4z', 'M4 12h16', 'M9 4h6v4H9z'],
+    air: ['M12 21v-5', 'M8 16h8l-1-5H9z', 'M10 7a2 2 0 0 1 4 0', 'M7.5 4.5a6 6 0 0 1 9 0'],
+    drop: ['M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z', 'M9.5 15a2.5 2.5 0 0 0 2.5 2.5'],
+    link: ['M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1', 'M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'],
+    panel: ['M5 3h14v18H5z', 'M8 7h8', 'M8 11h3', 'M14 11h2', 'M8 15h8', 'M8 18h2'],
+    swap: ['M7 4L3 8l4 4', 'M3 8h14', 'M17 12l4 4-4 4', 'M21 16H7'],
+    road: ['M8 3L4 21', 'M16 3l4 18', 'M12 4v3', 'M12 10v4', 'M12 17v3']
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const icon = name => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    (ICONS[name] || ICONS.pipe).forEach(d => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); s.appendChild(p); }); return s; };
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const money = v => v >= 1e6 ? (v / 1e6).toLocaleString('en-US', {maximumFractionDigits: 2}) + ' مليون ريال' : Math.round(v).toLocaleString('en-US') + ' ريال';
+  const mark = (e, field, id) => { e.setAttribute('data-source', 'components'); e.setAttribute('data-field', field); e.setAttribute('data-where', 'id=' + id); return e; };
+  dash.draw('componentsList', box => {
+    box.replaceChildren();
+    const d = dash.data('components'); if (d.status !== 'ok' || !Array.isArray(d.data)) { box.textContent = '—'; return; }
+    const rows = d.data.map(r => Object.assign({}, r, {v: +r.value || 0}));
+    const sum = rows.reduce((a, r) => a + r.v, 0), raw = rows.map(r => sum ? r.v / sum * 10000 : 0), shown = raw.map(Math.floor);
+    let left = (sum ? 10000 : 0) - shown.reduce((a, b) => a + b, 0);
+    raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { shown[i]++; left--; } });
+    rows.forEach((r, i) => { r.share = shown[i] / 100; });
+    const order = rows.slice().sort((a, b) => b.v - a.v), top = order.length ? order[0].v || 1 : 1;
+    order.forEach((r, k) => {
+      const row = el('div', 'p-cl-row p-cl-c' + (k % 4)); row.setAttribute('role', 'listitem');
+      row.title = [r.component, r.detail, r.boq_ref ? 'رقم البند: ' + r.boq_ref : ''].filter(Boolean).join('\n');
+      const ic = el('span', 'p-cl-ic'); ic.appendChild(icon(r.icon));
+      const nm = el('span', 'p-cl-name', r.component);
+      const q = el('span', 'p-cl-q'); const qn = +r.qty;
+      if (r.qty !== '' && r.qty != null && !isNaN(qn)) { q.appendChild(mark(el('b', null, qn.toLocaleString('en-US')), 'qty', r.id)); q.appendChild(document.createTextNode(' ' + (r.unit || ''))); } else q.textContent = '—';
+      const tr = el('span', 'p-cl-track'); const fill = el('i'); fill.style.width = Math.max(1.2, r.v / top * 100) + '%'; tr.appendChild(fill);
+      const v = el('span', 'p-cl-v'); v.appendChild(mark(el('b', null, r.share.toFixed(2) + '%'), 'pct', r.id)); v.appendChild(el('span', 'p-cl-sep', ' · ')); v.appendChild(mark(el('span', null, money(r.v)), 'value', r.id));
+      [ic, nm, q, tr, v].forEach(x => row.appendChild(x)); box.appendChild(row);
+    });
+    if (sum) { const t = el('div', 'p-cl-row p-cl-total'); t.appendChild(el('span')); t.appendChild(el('span', 'p-cl-name', 'إجمالي المكونات')); t.appendChild(el('span')); t.appendChild(el('span'));
+      const v = el('span', 'p-cl-v'); v.appendChild(el('b', null, (shown.reduce((a, b) => a + b, 0) / 100).toFixed(2) + '%')); v.appendChild(el('span', 'p-cl-sep', ' · ')); v.appendChild(el('span', null, Math.round(sum).toLocaleString('en-US') + ' ريال')); t.appendChild(v); box.appendChild(t); }
+  });
+})();
 </script><script id="wm-js">// ---------- quantities page: monthly planned (revised schedule R1) vs actual per work item, as chart cards with an item picker (07/12/2026) ----------
 // One card for tunnelling and one for open-cut works and chambers. Bars = the month's quantity, lines = cumulative.
 // Months run from the start of the project to 6 months after the data date (actual up to the data date); a second chart gives the plan per quarter from there to the end of the revised schedule.
@@ -9267,6 +9314,22 @@ set(want === 'en' ? 'en' : 'ar');
 .p-wm-tog{align-self:flex-start;margin-top:4px;font-size:12.5px}
 .p-wm-card .p-legend i.p-sq{width:10px!important;height:10px!important;border-radius:2px!important}
 #wm-tb-card,#wm-oc-card{--ic:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 3v18h18'/><path d='M7 16v-4M11 16V8M15 16v-6M19 16V5'/></svg>")}
+</style><style id="cl-css">.p-clist{display:flex;flex-direction:column}
+.p-cl-row{display:grid;grid-template-columns:34px minmax(0,1.7fr) minmax(90px,.7fr) minmax(0,2fr) minmax(150px,auto);gap:12px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--color-border-line);cursor:default}
+.p-cl-row:hover{background:color-mix(in srgb,var(--color-fg) 4%,transparent)}
+.p-cl-c0{--cl:var(--L-blue,#5aa9ff)}.p-cl-c1{--cl:var(--L-green,#2bc4b0)}.p-cl-c2{--cl:var(--L-amber,#5fd38d)}.p-cl-c3{--cl:var(--L-red,#7dd3fc)}
+.p-cl-ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--cl) 18%,transparent);border:1px solid color-mix(in srgb,var(--cl) 40%,transparent)}
+.p-cl-ic svg{width:18px;height:18px;fill:none;stroke:var(--cl);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p-cl-name{font-weight:600;font-size:var(--cds-font-size-body);line-height:1.4}
+.p-cl-q{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);white-space:nowrap}
+.p-cl-q b{color:var(--cl);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;margin-inline-end:2px}
+.p-cl-track{display:block;height:10px;border-radius:5px;background:var(--color-border-line);overflow:hidden}
+.p-cl-track i{display:block;height:100%;border-radius:5px;background:var(--cl)}
+.p-cl-v{text-align:left;direction:rtl;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.p-cl-v b{color:var(--color-fg);font-size:14px;font-weight:600}
+.p-cl-total{border-bottom:0;border-top:1px solid var(--color-border-line);margin-top:2px}
+.p-cl-total .p-cl-name{color:var(--color-fg-muted)}
+@media (max-width:720px){.p-cl-row{grid-template-columns:32px minmax(0,1fr) auto;row-gap:6px}.p-cl-track{grid-column:2 / -1}.p-cl-v{grid-column:2 / -1;text-align:right}}
 </style><style id="light-css">/* Theme 2 – charcoal (07/12/2026): neutral dark page, charcoal cards, white text,
    with blue / yellow / red / green in values, charts and icons. Loaded last. */
 :root:root{background:#141619!important;color-scheme:dark}
