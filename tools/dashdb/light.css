@@ -14,15 +14,16 @@ html body .p-root{color-scheme:light;
   --L-blue:#0f6fd1;--L-green:#18a05e;--L-amber:#f2b705;--L-red:#e05252;
   --L-green-t:#148a50;--L-amber-t:#a87a00;--L-red-t:#c93b3b;color:var(--color-fg)}
 
-/* page background: Makkah photo only behind the header, fading into the light page */
-html body .p-root .p-bg{position:absolute!important;inset:0 0 auto 0!important;height:330px!important;background-color:#eef2f7!important;
-  background-position:center 35%!important;filter:saturate(.9)!important}
-html body .p-root .p-bg::after{background:linear-gradient(180deg,rgba(238,242,247,.55) 0%,rgba(238,242,247,.78) 55%,#eef2f7 100%)!important}
+/* page background: the Makkah photo shown clearly as a header band (clock tower visible), fading into the light page under the title */
+html body .p-root .p-bg{position:absolute!important;inset:0 0 auto 0!important;height:460px!important;background-color:#eef2f7!important;
+  background-size:cover!important;background-position:center 0%!important;filter:none!important;border-radius:0 0 14px 14px}
+html body .p-root .p-bg::after{background:linear-gradient(180deg,rgba(238,242,247,0) 0%,rgba(238,242,247,0) 48%,rgba(238,242,247,.82) 72%,#eef2f7 100%)!important}
+html body .p-root .p-head{padding-top:270px!important}
 
 /* header */
-html body .p-root .p-head .p-title{color:#0f2a4a!important;text-shadow:0 1px 0 rgba(255,255,255,.7)!important}
-html body .p-root .p-head .p-code{color:var(--L-amber-t)!important;font-weight:700}
-html body .p-root .p-head .p-en{color:#3e5068!important}
+html body .p-root .p-head .p-title{color:#0f2a4a!important;text-shadow:0 0 6px rgba(255,255,255,.95),0 0 14px rgba(255,255,255,.8)!important}
+html body .p-root .p-head .p-code{color:#8a6500!important;font-weight:700;align-self:flex-start;background:rgba(255,247,220,.92);border:1px solid #f2cf5b;border-radius:999px;padding:2px 12px}
+html body .p-root .p-head .p-en{color:#2c3e57!important;text-shadow:0 0 6px rgba(255,255,255,.95)}
 html body .p-root .p-dates b{color:#0f2a4a!important}
 html body .p-lang{background:#ffffff!important;color:#0f2a4a!important;-webkit-text-fill-color:#0f2a4a;border-color:#cfd9e6!important;box-shadow:0 2px 8px rgba(15,42,74,.12)!important}
 
