@@ -6163,7 +6163,7 @@ html, body { background: rgb(10, 26, 51) !important; }
 .p-root .p-comps>div.p-comp .p-comp-ic{background:color-mix(in srgb,var(--acc) 18%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important}
 .p-root .p-tiles>.p-tile .p-v:not(.p-good):not(.p-bad):not(.p-warn),.p-root .p-comps>div.p-comp .p-comp-qv{color:var(--acc)!important}
 .p-root .p-comps>div.p-comp-total{--acc:rgba(160,190,230,.5)}</style><style id="dd-css">#weekpick.p-dd{display:inline-flex!important;align-items:center;gap:8px;padding:4px 5px 4px 12px;border-radius:999px;background:rgba(59,141,240,.14);border:1px solid rgba(120,170,235,.45);color:#cfe0f7;font-size:13px}#weekpick.p-dd svg{width:17px;height:17px;stroke:#9fcdfa;fill:none;stroke-width:1.8;stroke-linecap:round}#weekpick.p-dd .p-dd-l{font-weight:600;color:#9fcdfa;white-space:nowrap}#weekpick.p-dd select{border-radius:999px!important;background:rgba(255,255,255,.1)!important;border-color:rgba(120,170,235,.35)!important;color:#fff!important;font-weight:700;font-size:15px;padding:3px 12px;direction:ltr;font-variant-numeric:tabular-nums;cursor:pointer}</style><style id="pchart-css">.p-pchart{min-height:250px}.p-ptog{align-self:flex-start;margin-top:4px;font-size:12.5px}.p-pc-lg i.p-sq{width:10px!important;height:10px!important;border-radius:2px!important}</style><style id="hide-notes">.p-note{display:none!important}</style></head>
-<body><div class="p-snap">نسخة مستقلة من الداشبورد · البيانات بتاريخ 07/12/2026</div><div id="dash-root">
+<body><div id="dash-root">
 
 
 
@@ -9583,6 +9583,7 @@ html body .p-root [style*="rgb(141, 110, 99)"]{background:#5b7aa6!important}
 html body .p-root .p-sw-B{background:#2f6fd0!important}
 html body .p-root .p-sw-TR{background:#5b7aa6!important}
 
-/* header photo (07/12/2026): Makkah clock tower close-up, cropped to show the clock face */
-html body .p-root div.p-bg{background-position:center 100%!important}
+/* header photo (07/12/2026): Makkah clock tower shown whole, crescent to clock; the band keeps the photo proportions and the title sits at its foot */
+html body .p-root div.p-bg{height:auto!important;aspect-ratio:1440/900;background-position:center top!important}
+html body .p-root .p-head{padding-top:max(150px,calc((100vw - 80px)*.625 - 230px))!important}
 </style></body></html>
