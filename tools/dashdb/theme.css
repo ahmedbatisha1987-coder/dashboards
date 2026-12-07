@@ -245,7 +245,7 @@ html body .p-root #works-map [style*="rgb(46, 158, 91)"],html body .p-root #work
 html body .p-root .p-sw-WDONE{background:#1fb5a0!important}
 html body .p-root #works-tiles .p-v.p-good{color:#1fb5a0!important}
 html body .p-root #works-tiles .p-v.p-warn{color:#f2c200!important}
-html body .p-root [style*="156, 204, 101"]{background:#2f6fd0!important}
+html body .p-root [style*="156, 204, 101"],html body .p-root [style*="#9ccc65"]{background:#2f6fd0!important}
 html body .p-root [style*="rgb(141, 110, 99)"]{background:#5b7aa6!important}
 html body .p-root .p-sw-B{background:#2f6fd0!important}
 html body .p-root .p-sw-TR{background:#5b7aa6!important}
