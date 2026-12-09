@@ -54,6 +54,8 @@ L = {
  'first':'أول ظهور','last':'آخر ظهور','refs':'آخر الأرقام',
  # team
  'party':'الجهة (NWC / Consultant / Contractor)','party_name':'اسم الجهة','role':'المنصب بالإنجليزية','role_ar':'المنصب','email':'البريد الإلكتروني','phone':'الجوال',
+ # issue log
+ 'description':'الوصف','priority':'رمز الأولوية (high / medium / low)','priority_name':'الأولوية','raised_by':'رفعها','action':'الإجراء المطلوب','response':'الرد / القرار','responder':'الجهة الرادة','response_date':'تاريخ الرد','close_date':'تاريخ الإغلاق',
  # issues
  'text':'النص','first_week':'أول أسبوع','last_week':'آخر أسبوع','current':'قائمة حالياً',
 }

@@ -24,6 +24,7 @@ DS={  # dataset id -> (sheet name, original format)
  'white_helmet':('White Helmet','json'),
  'works_segments':('موقف الأعمال بين المناهل','json'),
  'team':('فريق المشروع','json'),
+ 'issue_log':('سجل القضايا','json'),
 }
 def load_D(path):
     h=open(path,encoding='utf-8').read()
