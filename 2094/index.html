@@ -6251,7 +6251,15 @@ summary.p-h::-webkit-details-marker { display: none; }
 .p-root .p-tiles>.p-tile::before{background:color-mix(in srgb,var(--acc) 18%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important}
 .p-root .p-comps>div.p-comp .p-comp-ic{background:color-mix(in srgb,var(--acc) 18%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important}
 .p-root .p-tiles>.p-tile .p-v:not(.p-good):not(.p-bad):not(.p-warn),.p-root .p-comps>div.p-comp .p-comp-qv{color:var(--acc)!important}
-.p-root .p-comps>div.p-comp-total{--acc:rgba(160,190,230,.5)}</style><style id="dd-css">#weekpick.p-dd{display:inline-flex!important;align-items:center;gap:8px;padding:4px 5px 4px 12px;border-radius:999px;background:rgba(59,141,240,.14);border:1px solid rgba(120,170,235,.45);color:#cfe0f7;font-size:13px}#weekpick.p-dd svg{width:17px;height:17px;stroke:#9fcdfa;fill:none;stroke-width:1.8;stroke-linecap:round}#weekpick.p-dd .p-dd-l{font-weight:600;color:#9fcdfa;white-space:nowrap}#weekpick.p-dd select{border-radius:999px!important;background:rgba(255,255,255,.1)!important;border-color:rgba(120,170,235,.35)!important;color:#fff!important;font-weight:700;font-size:15px;padding:3px 12px;direction:ltr;font-variant-numeric:tabular-nums;cursor:pointer}</style><style id="pchart-css">.p-pchart{min-height:250px}.p-ptog{align-self:flex-start;margin-top:4px;font-size:12.5px}.p-pc-lg i.p-sq{width:10px!important;height:10px!important;border-radius:2px!important}</style><style id="hide-notes">.p-note{display:none!important}</style></head>
+.p-root .p-comps>div.p-comp-total{--acc:rgba(160,190,230,.5)}</style><style id="dd-css">#weekpick.p-dd{display:inline-flex!important;align-items:center;gap:8px;padding:4px 5px 4px 12px;border-radius:999px;background:rgba(59,141,240,.14);border:1px solid rgba(120,170,235,.45);color:#cfe0f7;font-size:13px}#weekpick.p-dd svg{width:17px;height:17px;stroke:#9fcdfa;fill:none;stroke-width:1.8;stroke-linecap:round}#weekpick.p-dd .p-dd-l{font-weight:600;color:#9fcdfa;white-space:nowrap}#weekpick.p-dd select{border-radius:999px!important;background:rgba(255,255,255,.1)!important;border-color:rgba(120,170,235,.35)!important;color:#fff!important;font-weight:700;font-size:15px;padding:3px 12px;direction:ltr;font-variant-numeric:tabular-nums;cursor:pointer}</style><style id="pchart-css">.p-pchart{min-height:250px}.p-ptog{align-self:flex-start;margin-top:4px;font-size:12.5px}.p-pc-lg i.p-sq{width:10px!important;height:10px!important;border-radius:2px!important}</style><style id="hide-notes">.p-note{display:none!important}</style><style id="mtabs-css">
+/* phones: all main tabs visible as a grid of rows, no sideways scrolling */
+@media (max-width: 700px) {
+  html body .p-root .p-bar { flex-wrap: wrap; position: static; }
+  html body .p-root .p-tabs { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow-x: visible; gap: 2px; flex: 1 1 100%; }
+  html body .p-root .p-tabs .p-tab { font-size: 12px; line-height: 1.3; padding: 7px 3px; white-space: normal; text-align: center; }
+}
+</style>
+</head>
 <body><div id="dash-root">
 
 
