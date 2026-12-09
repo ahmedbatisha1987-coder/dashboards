@@ -43,3 +43,6 @@ the GitHub Pages copy, the Claude public page, and the original Claude dashboard
 Dataset `issue_log` (sheet «سجل القضايا»), tab «سجل القضايا»: `data-tab="issues"` on 2242, `data-tab="issuelog"` on 2094 (2094 already has an old hidden `issues` section from the weekly report).
 Code and the English text live in `/home/claude/issues` (issues.js, issues.css, section.html, en.py, patch.py); `patch.py <proj> <page> <data.json> <note> <tab>` inserts or refreshes the tab, the data and the DICT entries.
 Status: OPEN / PROG / CLOSED; priority: high / medium / low; optional `history` (one letter per line) shows as «مسار المراسلات».
+
+
+Dataset `hse_monthly` (sheet «السلامة الشهرية»): one row per month from the contractor's monthly HSE report (PMF-015-HSE-014). Drawn in the HSE tab as card `#hm-card` (tiles from calc `hse_month_stats`, charts `hmHours` and `hmObs`), inserted before `#h-crit-card`. Built with /home/claude/hsem (data.py, patch.py). Dropped from the lite copy.

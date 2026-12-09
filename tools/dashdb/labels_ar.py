@@ -54,6 +54,16 @@ L = {
  'first':'أول ظهور','last':'آخر ظهور','refs':'آخر الأرقام',
  # team
  'party':'الجهة (NWC / Consultant / Contractor)','party_name':'اسم الجهة','role':'المنصب بالإنجليزية','role_ar':'المنصب','email':'البريد الإلكتروني','phone':'الجوال',
+ # monthly HSE (contractor monthly safety report)
+ 'month':'الشهر','employees':'موظفو المقاول','sub_employees':'موظفو مقاولي الباطن','safety_personnel':'أفراد السلامة','ptw_issued':'تصاريح العمل الصادرة',
+ 'hours_per_day':'ساعات العمل في اليوم','working_days':'أيام العمل في الشهر','man_hours':'ساعات العمل الشهرية','fatality':'الوفيات','lti':'إصابات مضيعة للوقت (LTI)',
+ 'pdi':'حالات العجز الدائم','mtc':'حالات العلاج الطبي','rwc':'حالات العمل المقيد','oi':'الأمراض المهنية','fac':'الإسعافات الأولية','near_miss':'الحوادث الوشيكة',
+ 'pdc':'حوادث تلف الممتلكات','eic':'الحوادث البيئية','sic':'الحوادث الأمنية','tri':'إجمالي الإصابات المسجلة (TRI)','induction':'التعريف بالسلامة','toolbox':'اجتماعات التوعية',
+ 'hse_meeting':'اجتماعات السلامة','mock_drill':'تمارين الطوارئ','inspections':'الجولات التفتيشية','leadership_walk':'جولات القيادة للسلامة','nwc_visits':'زيارات إدارة شركة المياه',
+ 'viol_equipment':'مخالفات اعتماد المعدات','viol_competency':'مخالفات كفاءة الأفراد','obs_high':'ملاحظات عالية الخطورة','obs_medium':'ملاحظات متوسطة الخطورة',
+ 'obs_low':'ملاحظات منخفضة الخطورة','obs_overdue':'ملاحظات متأخرة','acc_overdue':'تقارير حوادث متأخرة','ncr_open':'تقارير عدم مطابقة مفتوحة','ncr_closed':'تقارير عدم مطابقة مغلقة',
+ 'stop_work':'أوامر إيقاف العمل','penalties':'مخالفات السلامة المستلمة','viol_ptw':'مخالفات تصاريح العمل','alerts':'نشرات التوعية','advisory':'إشعارات السلامة',
+ 'campaigns':'حملات السلامة','lessons':'الدروس المستفادة','awards':'برامج الجوائز','audits':'عمليات التدقيق','workforce':'القوى العاملة (محسوب)','trir':'TRIR (محسوب)',
  # issue log
  'description':'الوصف','priority':'رمز الأولوية (high / medium / low)','priority_name':'الأولوية','raised_by':'رفعها','action':'الإجراء المطلوب','response':'الرد / القرار','responder':'الجهة الرادة','response_date':'تاريخ الرد','close_date':'تاريخ الإغلاق',
  # issues
