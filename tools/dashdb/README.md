@@ -45,4 +45,4 @@ Code and the English text live in `/home/claude/issues` (issues.js, issues.css, 
 Status: OPEN / PROG / CLOSED; priority: high / medium / low; optional `history` (one letter per line) shows as «مسار المراسلات».
 
 
-Dataset `hse_monthly` (sheet «السلامة الشهرية»): one row per month from the contractor's monthly HSE report (PMF-015-HSE-014). Drawn in the HSE tab as card `#hm-card` (tiles from calc `hse_month_stats`, charts `hmHours` and `hmObs`), inserted before `#h-crit-card`. Built with /home/claude/hsem (data.py, patch.py). Dropped from the lite copy.
+Dataset `hse_monthly` (sheet «السلامة الشهرية»): one row per month from the contractor's monthly HSE report (PMF-015-HSE-014). Drawn in the HSE tab as tiles merged into `#hse-reg-tiles` (calc `hse_month_stats`) and charts `#hm-charts` (`hmHours`, `hmObs`) before `#h-crit-card`; the old fatalities, recorded-incidents tiles and the SOR monthly chart were removed as duplicates. Built with /home/claude/hsem (data.py, patch.py). Dropped from the lite copy.
