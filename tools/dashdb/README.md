@@ -38,3 +38,8 @@ the GitHub Pages copy, the Claude public page, and the original Claude dashboard
 
 ## Home page (index.html at the root of both repos)
 «لوحة متابعة أداء المشاريع»: hero photo assets/home-bg.jpg, logos assets/{nwc,fichtner,mgc}.webp. The line «البيانات بتاريخ dd/mm/yyyy» is static: change it in dashboards/index.html and makkah-projects/projects/index.html whenever the data date changes.
+
+## Issue log (سجل القضايا)
+Dataset `issue_log` (sheet «سجل القضايا»), tab «سجل القضايا»: `data-tab="issues"` on 2242, `data-tab="issuelog"` on 2094 (2094 already has an old hidden `issues` section from the weekly report).
+Code and the English text live in `/home/claude/issues` (issues.js, issues.css, section.html, en.py, patch.py); `patch.py <proj> <page> <data.json> <note> <tab>` inserts or refreshes the tab, the data and the DICT entries.
+Status: OPEN / PROG / CLOSED; priority: high / medium / low; optional `history` (one letter per line) shows as «مسار المراسلات».
