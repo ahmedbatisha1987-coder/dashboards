@@ -7047,7 +7047,7 @@ summary.p-h::-webkit-details-marker { display: none; }
     </div>
   </section>
 
-    <section class="p-sec" id="actions" data-tabpanel="actions" hidden>
+      <section class="p-sec" id="actions" data-tabpanel="actions" hidden>
     <div class="p-tiles" id="ai-tiles">
       <div class="p-card p-tile"><span class="p-label">إجمالي البنود</span><span class="p-v" data-draw="ai_total" data-source="action_stats">—</span></div>
       <div class="p-card p-tile"><span class="p-label">بنود مفتوحة</span><span class="p-v p-warn" data-draw="ai_open" data-source="action_stats">—</span><span class="p-sub">على المقاول <span data-draw="ai_mgc" data-source="action_stats">—</span></span></div>
@@ -10144,7 +10144,8 @@ dash.loader('team', {
 .p-ai-chk{text-align:center;width:44px}
 .p-ai-chk input{width:18px;height:18px;cursor:pointer;accent-color:var(--color-ok,#2fb67c)}
 .p-ai-done .p-ai-title,.p-ai-done .p-ai-act,.p-ai-done .p-ai-req{opacity:.55;text-decoration:line-through}
-</style><script>// ---------- Action items (بنود الإجراءات) of the last weekly meeting ----------
+
+.p-ai-desc{margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed var(--color-border-line,rgba(120,170,235,.3))}</style><script>// ---------- Action items (بنود الإجراءات) of the last weekly meeting ----------
 // Each item has a checkbox: ticked = closed. The data holds the agreed status; a tick made on the page is kept in this browser only.
 dash.loader('action_items', {
   description: 'يقرأ بنود الإجراءات من محضر الاجتماع الأسبوعي الأخير (البند، الإجراء المطلوب، المسؤول، تاريخ الاستحقاق، الحالة) من ملف JSON كما هو.',
@@ -10207,7 +10208,7 @@ dash.calc('action_stats', {
       c.appendChild(cb); tr.appendChild(c);
       tr.appendChild(el('td', 'p-n', String(r.no)));
       const tt = el('td', 'p-ai-topic'); tt.appendChild(el('div', 'p-ai-title', r.topic)); if (r.requirement) tt.appendChild(el('div', 'p-ai-req', r.requirement)); tr.appendChild(tt);
-      tr.appendChild(el('td', 'p-ai-act', r.action));
+      const ac = el('td', 'p-ai-act'); String(r.action || '').split('\n').forEach((t, i, a) => ac.appendChild(el('div', a.length > 1 && i < a.length - 1 ? 'p-ai-desc' : null, t))); tr.appendChild(ac);
       tr.appendChild(el('td', 'p-ai-resp', r.responsible));
       const d = el('td', 'p-n');
       if (done) d.appendChild(pill('مغلق', 'var(--color-ok)'));
