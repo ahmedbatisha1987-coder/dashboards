@@ -10236,6 +10236,18 @@ dash.calc('action_stats', {
 .p-ag-chk{flex:0 0 18px;width:18px;height:18px;margin:6px 0 0;cursor:pointer;accent-color:var(--color-ok,#2fb67c)}
 .p-ag-done .p-ag-t{opacity:.55;text-decoration:line-through}
 #ag-card{--ic:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M9 6h11M9 12h11M9 18h11'/%3e%3cpath d='M4 6h.01M4 12h.01M4 18h.01'/%3e%3c/svg%3e")}
+
+/* agenda items on light pastel backgrounds (no pink) */
+.p-ag-item{--ag-bg:#fff6d6;--ag-bd:#f0d98a;background:var(--ag-bg)!important;border-color:var(--ag-bd)!important;color:#1b2433!important}
+.p-ag-item:nth-child(6n+2){--ag-bg:#e3f6e8;--ag-bd:#a8dcb7}
+.p-ag-item:nth-child(6n+3){--ag-bg:#e2f0ff;--ag-bd:#a9cdf5}
+.p-ag-item:nth-child(6n+4){--ag-bg:#ece8ff;--ag-bd:#c5bcf2}
+.p-ag-item:nth-child(6n+5){--ag-bg:#ffeedd;--ag-bd:#f4c99d}
+.p-ag-item:nth-child(6n+6){--ag-bg:#dff7f5;--ag-bd:#9fdcd5}
+.p-ag-item .p-ag-t{color:#1b2433!important;font-weight:500}
+.p-ag-item .p-ag-no{background:rgba(255,255,255,.75)!important;border-color:var(--ag-bd)!important;color:#1b2433!important}
+.p-ag-item .p-ag-chk{accent-color:#1f9d55;color-scheme:light}
+.p-ag-done{opacity:.7}
 </style><script>// ---------- Weekly meeting agenda (جدول أعمال الاجتماع) ----------
 dash.loader('meeting_agenda', {
   description: 'يقرأ بنود جدول أعمال الاجتماع الأسبوعي القادم (رقم البند ونصه، ورقم الاجتماع وتاريخه ومكانه) من ملف JSON كما هو.',
