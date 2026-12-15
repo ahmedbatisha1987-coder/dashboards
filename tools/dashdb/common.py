@@ -26,6 +26,7 @@ DS={  # dataset id -> (sheet name, original format)
  'team':('فريق المشروع','json'),
  'issue_log':('سجل القضايا','json'),
  'action_items':('بنود الإجراءات','json'),
+ 'meeting_agenda':('جدول أعمال الاجتماع','json'),
  'hse_monthly':('السلامة الشهرية','json'),
 }
 def load_D(path):

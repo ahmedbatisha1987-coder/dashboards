@@ -4,13 +4,13 @@ critical observations, NCR details, open work permits and the incident log."""
 import re,sys,json
 sys.path.insert(0,'/home/claude/dashdb'); from common import load_D
 KEEP=['info','overview','works','workmap','finance','supply','hse']
-DROP_DATA=['team','issue_log','action_items','plans','reg_doc','reg_wir','reg_mar','reg_shd','reg_sub','reg_sor_q','permits','permit_paths','white_helmet','sor_critical','sor_themes','critical_path','wbs']
+DROP_DATA=['team','issue_log','action_items','meeting_agenda','plans','reg_doc','reg_wir','reg_mar','reg_shd','reg_sub','reg_sor_q','permits','permit_paths','white_helmet','sor_critical','sor_themes','critical_path','wbs']
 src,dst=sys.argv[1],sys.argv[2]
 h,i,j,D=load_D(src)
 # English text of the issue log lives in the language dictionary: drop those entries too
 NUM=re.compile(r'[-+]?\d[\d,.:/%]*')
 il=set()
-for r in ((D.get('issue_log') or {}).get('data') or [])+((D.get('action_items') or {}).get('data') or []):
+for r in ((D.get('issue_log') or {}).get('data') or [])+((D.get('action_items') or {}).get('data') or [])+((D.get('meeting_agenda') or {}).get('data') or []):
     for v in r.values():
         if isinstance(v,str) and re.search('[\u0600-\u06FF]',v): il.add(NUM.sub('#',v.strip()))
 for k in DROP_DATA:
@@ -31,6 +31,8 @@ if k>0 and il:
     h=h[:k]+json.dumps(DICT,ensure_ascii=False)+h[e:]; print('dict',n,'->',len(DICT))
 # action items page: full dashboard only
 a=h.find('<style id="actions-css">')
+if a>=0: h=h[:a]+h[h.find('</script>',a)+len('</script>'):]
+a=h.find('<style id="agenda-css">')
 if a>=0: h=h[:a]+h[h.find('</script>',a)+len('</script>'):]
 # safety tab: summary only
 def cut(h, start):
