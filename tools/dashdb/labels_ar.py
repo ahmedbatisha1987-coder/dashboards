@@ -10,7 +10,7 @@ L = {
  'planned_pct':'المخطط %','actual_pct':'الفعلي %','variance_pct':'الانحراف % (محسوب)','spi':'SPI (محسوب)',
  'docs_submitted':'مستندات مقدمة','docs_approved':'مستندات معتمدة','review_days':'أيام المراجعة',
  'trench_open_m':'الحفر م.ط','tunneling_m':'الدفع النفقي م.ط','pipe_installed_m':'تركيب الأنابيب م.ط','tested_pipes_m':'أنابيب مختبرة م.ط',
- 'rehab_pipes_m':'أنابيب مؤهلة م.ط','bedding_m':'الفرشة/الردم م.ط','asphalt_m':'الأسفلت م.ط','connections':'التوصيلات',
+ 'rehab_pipes_m':'أنابيب مؤهلة م.ط','bedding_m':'الردم م.ط','bed_laid_m':'الفرشة م.ط','asphalt_m':'الأسفلت م.ط','connections':'التوصيلات',
  'valve_chambers':'غرف المحابس','valves':'المحابس','manholes':'المناهل','staff_approved':'الكادر المعتمد','staff_mobilized':'الكادر المتواجد',
  'contractor_staff':'كادر المقاول','contract_value':'قيمة العقد','revised_contract_value':'قيمة العقد المعدلة','earned_value':'القيمة المكتسبة',
  'invoices':'المستخلصات (تراكمي)','consultant_penalties':'غرامات الاستشاري','authority_penalties':'غرامات الجهات',
